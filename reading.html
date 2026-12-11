@@ -1,0 +1,1323 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>读书学英语 · 平板版</title>
+<style>
+:root{
+  --bg:#eef1ee; --card:#ffffff; --ink:#1c2420; --muted:#5d6b63; --line:#d8dfd9;
+  --green:#14663f; --green-ink:#0d4d2e; --green-soft:#e2f0e7; --amber:#b97a12; --amber-soft:#fbf0da;
+  --red:#b3402e; --red-soft:#fbe9e5; --hl:#fff3c4; --saved:#ffe08a; --shadow:0 2px 14px rgba(20,40,30,.08);
+  --serif:Georgia,"Times New Roman","Songti SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121613;--card:#1c221e;--ink:#e8ede9;--muted:#9fb0a4;--line:#313b34;
+  --green:#3fae72;--green-ink:#7fd6a8;--green-soft:#1d3326;--amber:#e0a83e;--amber-soft:#3a2f16;
+  --red:#e07a63;--red-soft:#3d211b;--hl:#4a3f14;--saved:#6b5510;--shadow:0 2px 14px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.wrap{max-width:1020px;margin:0 auto;padding:18px 18px 90px}
+button{font-family:inherit;font-size:16px;min-height:44px;padding:9px 18px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+button.primary:disabled{opacity:.45}
+button.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+button.small{min-height:38px;padding:5px 13px;font-size:15px;border-radius:10px}
+button.on{background:var(--green-soft);border-color:var(--green);color:var(--green-ink);font-weight:600}
+input[type=text],textarea,select{font-family:inherit;font-size:17px;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:11px 14px;width:100%}
+textarea{line-height:1.6;resize:vertical}
+select{width:auto;min-height:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+h1{font-size:27px;margin:4px 0 2px;letter-spacing:.01em}
+h2{font-size:20px;margin:0 0 12px}
+.sub{color:var(--muted);font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.stat{background:var(--green-soft);color:var(--green-ink);border-radius:999px;padding:4px 14px;font-size:15px;font-weight:600}
+.stat.plain{background:var(--card);border:1px solid var(--line);color:var(--muted);font-weight:500}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:12px 0 4px}
+.progress>i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tabs button{flex:1 1 auto;min-width:104px;font-size:16px}
+.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+.tabs button .done{font-size:13px;opacity:.85}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.spread{justify-content:space-between}
+.grow{flex:1}
+.hidden{display:none!important}
+.err{background:var(--red-soft);color:var(--red);border-radius:12px;padding:13px 16px;margin:12px 0;font-size:16px}
+.note{background:var(--amber-soft);color:var(--ink);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:15px}
+.ok{background:var(--green-soft);color:var(--green-ink);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:16px}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:26px 18px;text-align:center;background:var(--bg)}
+.drop .big{font-size:19px;font-weight:600;margin-bottom:4px}
+.term{border-bottom:1px solid var(--line);padding:13px 2px}
+.term:last-child{border-bottom:none}
+.term .en{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--green-ink)}
+.term .zh{font-weight:600;margin-left:10px}
+.term .desc{color:var(--muted);font-size:15.5px;margin-top:2px}
+.term.hit{background:var(--amber-soft);border-radius:10px;padding-left:12px;padding-right:12px}
+.tag{display:inline-block;background:var(--amber);color:#fff;font-size:12.5px;border-radius:99px;padding:1px 9px;margin-left:8px;vertical-align:2px;font-weight:600}
+.sent{font-family:var(--serif);font-size:20px;line-height:1.75;padding:9px 14px;border-radius:12px;cursor:pointer}
+.sent:active{background:var(--green-soft)}
+.sent.playing{background:var(--hl)}
+.reading{font-family:var(--serif);font-size:22px;line-height:2.05;word-break:break-word}
+.reading p{margin:0 0 18px}
+.w{cursor:pointer;border-radius:5px;padding:2px 1px;-webkit-tap-highlight-color:transparent}
+.w:active{background:var(--green-soft)}
+.w.saved{background:var(--saved)}
+.w.looked{border-bottom:2px dotted var(--amber)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);
+  box-shadow:0 -6px 28px rgba(0,0,0,.16);padding:18px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet .inner{max-width:1020px;margin:0 auto}
+.sheet .word{font-family:var(--serif);font-size:30px;font-weight:700}
+.sheet .def{font-size:19px;margin:4px 0 10px}
+.sheet .ctx{color:var(--muted);font-family:var(--serif);font-size:16px;margin-bottom:12px}
+.quiz-q{border-bottom:1px solid var(--line);padding:16px 0}
+.quiz-q:last-of-type{border-bottom:none}
+.quiz-q .q{font-family:var(--serif);font-size:20px;line-height:1.7;margin-bottom:10px}
+.quiz-q .blank{color:var(--amber);font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:9px}
+.opts button{font-family:var(--serif);font-size:18px}
+.opts button.right{background:var(--green-soft);border-color:var(--green);color:var(--green-ink);font-weight:700}
+.opts button.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.vocab-item{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding:13px 2px}
+.vocab-item:last-child{border-bottom:none}
+.vocab-item .en{font-family:var(--serif);font-size:20px;font-weight:700}
+.vocab-item .ctx{color:var(--muted);font-family:var(--serif);font-size:15px}
+details{margin-top:14px}
+summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600;color:var(--green-ink)}
+.overlay{position:fixed;inset:0;background:rgba(10,16,12,.55);z-index:60;display:flex;align-items:center;justify-content:center;padding:24px}
+.overlay .box{background:var(--card);border-radius:18px;padding:28px;width:min(520px,100%);text-align:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:none;border-radius:0;min-height:44px}
+.seg button.on{background:var(--green);color:#fff}
+label.lab{display:block;font-weight:600;margin:14px 0 7px}
+@media (max-width:640px){
+  .wrap{padding:14px 12px 90px}
+  .card{padding:17px 15px;border-radius:15px}
+  h1{font-size:23px}
+  .reading{font-size:20.5px}
+  .sent{font-size:18.5px}
+  .tabs button{min-width:31%;font-size:15px;padding:8px 6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="sheetRoot"></div>
+<div id="overlayRoot"></div>
+<script>
+"use strict";
+/* ============ 内嵌数据：理财术语 ============ */
+var TERMS=[
+["asset","资产","能把钱放进口袋的东西：房产出租、股票分红、版税等。判断标准是现金流方向，不是贵不贵。"],
+["liability","负债","把钱从口袋拿走的东西：房贷月供、车贷、信用卡欠款。"],
+["cash flow","现金流","钱进进出出的流动。现金流为正，说明进来的比出去的多。"],
+["income","收入","流入的钱：工资、租金、利息、分红都算。"],
+["expense","支出","流出的钱：房租、吃饭、交通、税费等日常开销。"],
+["passive income","被动收入","不用持续投入时间也能进来的钱，如租金、版税、股息。"],
+["equity","净值 / 股权","资产减去负债后真正属于你的部分；也指公司股份。"],
+["mortgage","按揭贷款","买房时向银行借的长期贷款，用房子本身作抵押。"],
+["interest","利息","借钱的代价，或存钱、放贷的收益，按本金比例计算。"],
+["principal","本金","最初借入或投入的那笔钱，不含利息。"],
+["investment","投资","把钱投入资产，期待未来获得回报，同时承担风险。"],
+["return","回报 / 收益率","投资赚到的钱，或赚到钱占本金的比例。"],
+["risk","风险","结果不确定、可能亏损的程度。回报越高，通常风险越大。"],
+["tax","税","交给政府的钱。合法避税靠规则，逃税违法，两者别混。"],
+["debt","债务","欠别人的钱。分好债（借来买资产）和坏债（借来消费）。"],
+["credit","信用","别人愿意借钱给你的程度，靠还款记录积累。"],
+["budget","预算","提前给收入和支出排的计划表，先付给自己再花剩下的。"],
+["salary","薪水","按月发的固定工资，用时间换钱的典型形式。"],
+["profit","利润","收入减去成本和支出后剩下的钱。"],
+["loss","亏损","支出超过收入，或卖出价低于买入价，亏掉的部分。"],
+["capital","资本","能投入生产或投资的钱和资源，是赚钱的种子。"],
+["dividend","股息","公司把利润分给股东的钱，持有股票就能分。"],
+["stock","股票","公司所有权的一小片，买了就是股东之一。"],
+["bond","债券","借钱给政府或公司的凭证，到期还本并付利息。"],
+["real estate","房地产","土地和房产。能收租的房产是经典现金流资产。"],
+["financial statement","财务报表","记录钱进出和家底的表：收入表 + 资产负债表。"],
+["balance sheet","资产负债表","某一时刻的家底快照：资产一栏，负债一栏。"],
+["income statement","损益表","一段时间内收入减支出的结果，看赚了还是亏了。"],
+["portfolio","投资组合","你持有的全部投资的集合，分散能降低风险。"],
+["inflation","通货膨胀","物价普遍上涨、钱购买力下降。现金放着会慢慢贬值。"],
+["leverage","杠杆","借别人的钱放大收益（也放大亏损），如贷款买房。"],
+["entrepreneur","企业家 / 创业者","自己建系统、承担风险赚钱的人，而不是只卖时间。"]
+];
+/* ============ 内嵌精简英汉词典（常用词 + 理财词） ============ */
+var DICT_RAW=
+"the=这；那（定冠词）;a=一个;an=一个;and=和；并且;or=或;but=但是;if=如果;then=然后；那么;than=比;that=那；那个;which=哪一个;who=谁;whom=谁（宾格）;what=什么;when=什么时候;where=哪里;why=为什么;how=怎样;all=全部;any=任何;some=一些;no=没有；不;not=不;only=仅仅;own=自己的;same=相同的;so=所以；如此;too=也；太;very=非常;can=能;will=将要;just=只是；刚刚;should=应该;now=现在;here=这里;there=那里;each=每个;other=其他的;more=更多;most=最；大多数;less=更少;much=许多;many=许多;few=很少;little=一点点;first=第一;second=第二;third=第三;one=一;two=二;three=三;four=四;five=五;six=六;seven=七;eight=八;nine=九;ten=十;hundred=百;thousand=千;million=百万;billion=十亿;half=一半;once=一次；曾经;twice=两次;again=再一次;always=总是;never=从不;often=经常;sometimes=有时;usually=通常;already=已经;still=仍然;even=甚至;also=也;however=然而;because=因为;about=关于；大约;above=在…之上;across=穿过;after=在…之后;against=反对；靠着;along=沿着;among=在…之中;around=周围;at=在;before=在…之前;behind=在…后面;below=在…下面;between=在…之间;beyond=超出;by=通过；被;during=在…期间;for=为了；给;from=从;in=在…里;into=进入;like=像；喜欢;near=靠近;of=…的;off=离开；关掉;on=在…上;onto=到…上;out=出去;over=在…上方；结束;through=穿过;to=到；向;toward=朝向;under=在…下面;until=直到;upon=在…上;with=和…一起；用;within=在…之内;without=没有;"+
+"i=我;you=你；你们;he=他;she=她;it=它;we=我们;they=他们;me=我（宾格）;him=他（宾格）;her=她（宾格）；她的;us=我们（宾格）;them=他们（宾格）;my=我的;your=你的;his=他的;its=它的;our=我们的;their=他们的;this=这个;these=这些;those=那些;myself=我自己;yourself=你自己;himself=他自己;herself=她自己;itself=它自己;ourselves=我们自己;themselves=他们自己;someone=某人;everyone=每个人;anyone=任何人;nobody=没有人;something=某事;everything=一切;nothing=什么都没有;"+
+"be=是;am=是;is=是;are=是;was=是（过去）;were=是（过去）;been=是（过去分词）;being=正在是;have=有;has=有;had=有（过去）;do=做;does=做;did=做（过去）;done=做完的;say=说;said=说（过去）;get=得到；变得;got=得到（过去）;make=制造；使;made=制造（过去）;go=去;went=去（过去）;gone=去过;come=来;came=来（过去）;see=看见;saw=看见（过去）;know=知道;knew=知道（过去）;known=已知的;think=想；认为;thought=想（过去）；想法;take=拿；带走;took=拿（过去）;want=想要;give=给;gave=给（过去）;find=找到;found=找到（过去）;tell=告诉;told=告诉（过去）;become=变成;became=变成（过去）;leave=离开;left=离开（过去）；左边;feel=感觉;felt=感觉（过去）;put=放;keep=保持；保留;kept=保持（过去）;let=让;begin=开始;began=开始（过去）;seem=似乎;help=帮助;talk=谈话;turn=转；变成;start=开始;show=展示;showed=展示（过去）;hear=听见;heard=听见（过去）;play=玩；演奏;run=跑；经营;ran=跑（过去）;move=移动;live=生活；居住;believe=相信;hold=握住；持有;held=握住（过去）;bring=带来;brought=带来（过去）;happen=发生;write=写;wrote=写（过去）;sit=坐;sat=坐（过去）;stand=站;stood=站（过去）;lose=失去；输;lost=失去（过去）；迷路的;pay=支付;paid=支付（过去）;meet=遇见;met=遇见（过去）;continue=继续;learn=学习;learned=学习（过去）;change=改变;lead=带领；导致;led=带领（过去）;understand=理解;understood=理解（过去）;watch=看；手表;follow=跟随;stop=停止;create=创造;speak=说话;spoke=说话（过去）;read=阅读;allow=允许;add=添加;spend=花费；度过;spent=花费（过去）;grow=生长；增长;grew=增长（过去）;open=打开；开着的;walk=走路;win=赢;won=赢（过去）;teach=教;taught=教（过去）;offer=提供;remember=记得;consider=考虑;appear=出现;buy=买;bought=买（过去）;wait=等待;serve=服务;die=死;died=死（过去）;send=发送;sent=发送（过去）;build=建造;built=建造（过去）;stay=停留;fall=落下；秋天;fell=落下（过去）;cut=切;reach=到达；伸手;kill=杀死;remain=保持；剩下;"+
+"suggest=建议;raise=提高；筹集;pass=通过；经过;sell=卖;sold=卖（过去）;require=需要;report=报告;decide=决定;pull=拉;return=返回；回报;explain=解释;hope=希望;develop=发展;carry=携带;break=打破；休息;broke=打破（过去）;receive=收到;agree=同意;support=支持;hit=打；击中;produce=生产;eat=吃;ate=吃（过去）;cover=覆盖;catch=抓住;caught=抓住（过去）;draw=画；吸引;drew=画（过去）;choose=选择;chose=选择（过去）;cause=导致；原因;point=指；要点;listen=听;realize=意识到;place=地方；放置;close=关闭；靠近;involve=涉及;increase=增加;seek=寻找;sought=寻找（过去）;enter=进入;share=分享；股份;throw=扔;threw=扔（过去）;reduce=减少;allow=允许;"+
+"people=人们;way=方法；道路;day=天；日子;man=男人;woman=女人;child=孩子;children=孩子们;world=世界;life=生活；生命;school=学校;state=状态；州;family=家庭;student=学生;group=组；群体;country=国家;problem=问题;hand=手;part=部分;place=地方;case=情况；案例;week=周;company=公司;system=系统;program=计划；程序;question=问题;work=工作;government=政府;number=数字；数量;night=夜晚;home=家;water=水;room=房间;mother=母亲;area=区域;money=钱;story=故事;fact=事实;month=月;lot=很多；地块;right=正确的；权利；右边;study=学习；研究;book=书;eye=眼睛;job=工作;word=词；话;business=生意；业务;issue=问题；议题;side=边；方面;kind=种类；友善的;head=头；负责人;house=房子;service=服务;friend=朋友;father=父亲;power=力量；权力;hour=小时;game=游戏;line=线；行;end=结束；末端;member=成员;law=法律;car=汽车;city=城市;community=社区;name=名字;team=团队;minute=分钟;idea=想法;kid=孩子;body=身体;information=信息;back=背；回来;parent=父母;face=脸；面对;others=其他人;level=水平；层级;office=办公室;door=门;health=健康;person=人;art=艺术;war=战争;history=历史;party=派对；政党;result=结果;change=改变;morning=早上;reason=原因;research=研究;girl=女孩;boy=男孩;moment=时刻;air=空气;teacher=老师;force=力量；强迫;education=教育;"+
+"foot=脚;feet=脚（复数）;age=年龄；时代;price=价格;market=市场;bank=银行;account=账户；账目;tax=税;income=收入;expense=支出;asset=资产;liability=负债;debt=债务;loan=贷款;interest=利息；兴趣;invest=投资;investment=投资（名词）;investor=投资者;stock=股票;share=股份；分享;bond=债券;dividend=股息;profit=利润;loss=亏损;cash=现金;flow=流动;salary=薪水;wage=工资;rent=租金；租;property=房产；财产;estate=地产；遗产;mortgage=按揭贷款;credit=信用；信用卡;budget=预算;save=存钱；节省;saving=储蓄;savings=存款;spend=花费;earn=赚取;rich=富有的;poor=贫穷的;wealth=财富;wealthy=富裕的;financial=财务的；金融的;finance=金融；财务;capital=资本;equity=净值；股权;risk=风险;return=回报；返回;value=价值;worth=值…的；价值;cost=成本；花费;buy=买;sell=卖;own=拥有；自己的;owner=所有者;business=生意;employee=员工;employer=雇主;boss=老板;job=工作;career=职业;company=公司;corporation=公司（法人）;partner=合伙人;customer=客户;product=产品;service=服务;sale=销售;trade=贸易；交易;industry=行业;economy=经济;economic=经济的;government=政府;taxes=税款;insurance=保险;retirement=退休;retire=退休;pension=养老金;college=大学;education=教育;degree=学位；程度;"+
+"good=好的;new=新的;first=第一;last=最后的；持续;long=长的；久;great=伟大的；很好的;little=小的；一点;own=自己的;other=其他的;old=老的；旧的;right=正确的;big=大的;high=高的;different=不同的;small=小的;large=大的;next=下一个;early=早的;young=年轻的;important=重要的;few=很少的;public=公共的;bad=坏的;same=相同的;able=能够的;free=免费的；自由的;full=满的；完整的;special=特别的;easy=容易的;clear=清楚的;recent=最近的;certain=确定的；某个;personal=个人的;open=开放的;red=红色的;difficult=困难的;available=可用的;likely=可能的;short=短的;single=单一的；单身的;medical=医疗的;current=当前的；水流;wrong=错误的;private=私人的;past=过去的；过去;foreign=外国的;fine=好的；罚款;common=常见的；共同的;poor=贫穷的;natural=自然的;significant=重要的；显著的;similar=相似的;hot=热的;dead=死的;central=中心的;happy=快乐的;serious=严肃的；严重的;ready=准备好的;simple=简单的;left=左边的;physical=身体的；物理的;general=一般的；总的;environmental=环境的;financial=财务的;blue=蓝色的;democratic=民主的;dark=黑暗的;various=各种各样的;entire=整个的;close=靠近的;legal=法律的;religious=宗教的;cold=冷的;final=最终的;main=主要的;green=绿色的;nice=好的；友善的;huge=巨大的;popular=受欢迎的;traditional=传统的;cultural=文化的;wide=宽的;"+
+"true=真的;false=假的;real=真实的;whole=整个的;strong=强壮的;possible=可能的;free=自由的;best=最好的;better=更好的;worse=更差的;worst=最差的;hard=难的；努力地;easy=容易的;fast=快的;slow=慢的;quick=快的;soon=很快;late=晚的；迟到;early=早的;today=今天;tomorrow=明天;yesterday=昨天;tonight=今晚;now=现在;later=以后;ago=…以前;soon=不久;"+
+"mind=头脑；介意;thought=想法;idea=想法;knowledge=知识;wisdom=智慧;lesson=教训；课程;experience=经验;skill=技能;habit=习惯;fear=恐惧;greed=贪婪;emotion=情绪;desire=欲望;dream=梦想;goal=目标;plan=计划;choice=选择;decision=决定;opportunity=机会;chance=机会；可能性;success=成功;failure=失败;mistake=错误;advice=建议;rule=规则;principle=原则;secret=秘密;truth=真相;lie=谎言；躺;story=故事;example=例子;question=问题;answer=答案;reason=原因;purpose=目的;meaning=意义;value=价值;quality=质量；品质;quantity=数量;amount=金额；数量;percent=百分比;rate=比率；利率;ratio=比例;total=总计的；总计;average=平均的；平均;level=水平;degree=程度;"+
+"house=房子;home=家;apartment=公寓;land=土地;building=建筑;room=房间;kitchen=厨房;door=门;window=窗户;table=桌子;chair=椅子;car=汽车;road=路;street=街道;city=城市;town=城镇;village=村庄;country=国家；乡村;place=地方;area=地区;office=办公室;store=商店;shop=商店;restaurant=餐厅;hotel=酒店;school=学校;hospital=医院;bank=银行;park=公园;"+
+"food=食物;water=水;coffee=咖啡;tea=茶;breakfast=早餐;lunch=午餐;dinner=晚餐;eat=吃;drink=喝;sleep=睡觉;wake=醒来;morning=早上;afternoon=下午;evening=傍晚;night=夜晚;day=天;week=周;month=月;year=年;time=时间;hour=小时;minute=分钟;second=秒；第二;moment=时刻;future=未来;past=过去;present=现在；礼物;today=今天;"+
+"father=父亲;mother=母亲;dad=爸爸;mom=妈妈;son=儿子;daughter=女儿;brother=兄弟;sister=姐妹;husband=丈夫;wife=妻子;friend=朋友;family=家庭;parent=父母;child=孩子;children=孩子们;people=人们;person=人;man=男人;woman=女人;men=男人们;women=女人们;guy=家伙;girl=女孩;boy=男孩;teacher=老师;student=学生;doctor=医生;lawyer=律师;accountant=会计;banker=银行家;broker=经纪人;manager=经理;owner=老板；所有者;worker=工人;employee=员工;employer=雇主;"+
+"say=说;tell=告诉;speak=说话;talk=谈话;ask=问;answer=回答;explain=解释;teach=教;learn=学习;study=学习;read=读;write=写;listen=听;hear=听见;see=看见;look=看;watch=看;feel=感觉;think=想;know=知道;believe=相信;understand=理解;remember=记得;forget=忘记;hope=希望;wish=希望；愿望;want=想要;need=需要;like=喜欢;love=爱;hate=讨厌;enjoy=享受;prefer=更喜欢;"+
+"work=工作;play=玩;live=生活;die=死;born=出生的;grow=成长；增长;change=改变;become=变成;happen=发生;begin=开始;start=开始;finish=完成;end=结束;stop=停止;continue=继续;keep=保持;try=尝试;use=使用;make=做；制造;build=建造;create=创造;produce=生产;develop=发展;improve=改进;increase=增加;decrease=减少;reduce=减少;raise=提高;lower=降低;add=添加;remove=移除;"+
+"buy=买;sell=卖;pay=付钱;spend=花;save=存；省;earn=赚;invest=投资;borrow=借入;lend=借出;owe=欠;own=拥有;rent=租;lease=租赁;hire=雇佣;fire=解雇；火;quit=辞职；放弃;retire=退休;graduate=毕业;marry=结婚;"+
+"important=重要的;different=不同的;same=相同的;similar=相似的;possible=可能的;impossible=不可能的;necessary=必要的;available=可获得的;responsible=负责的;successful=成功的;careful=小心的;afraid=害怕的;angry=生气的;happy=快乐的;sad=难过的;tired=累的;hungry=饿的;busy=忙的;ready=准备好的;sure=确定的;certain=确定的;true=真的;real=真实的;serious=严肃的;simple=简单的;difficult=困难的;easy=容易的;hard=难的;strong=强的;weak=弱的;smart=聪明的;stupid=愚蠢的;lazy=懒的;brave=勇敢的;honest=诚实的;kind=友善的;"+
+"however=然而;therefore=因此;instead=代替；反而;actually=实际上;basically=基本上;especially=尤其;probably=很可能;maybe=也许;perhaps=也许;certainly=当然;exactly=确切地;simply=简单地；仅仅;really=真的;finally=最后;eventually=最终;recently=最近;currently=目前;previously=以前;originally=最初;generally=通常;usually=通常;normally=正常地;frequently=频繁地;rarely=很少;hardly=几乎不;nearly=几乎;almost=几乎;quite=相当;rather=相当；宁愿;pretty=相当；漂亮的;enough=足够的;"+
+"asset=资产;liability=负债;equity=净值;principal=本金;portfolio=投资组合;inflation=通货膨胀;leverage=杠杆;entrepreneur=企业家;statement=报表；陈述;balance=余额；平衡;sheet=表；床单;passive=被动的;active=主动的；活跃的;gross=总的；毛的;net=净的;annual=每年的;monthly=每月的;daily=每日的;quarter=季度；四分之一;fiscal=财政的;revenue=收入（公司）;income=收入;expense=支出;profit=利润;margin=利润率；边缘;dividend=股息;yield=收益率；产生;appreciation=增值；欣赏;depreciation=贬值；折旧;foreclosure=止赎;bankruptcy=破产;audit=审计;accounting=会计;ledger=账本;transaction=交易;deposit=存款；押金;withdraw=取款；撤回;transfer=转账；转移;payment=付款;installment=分期付款;down=向下；首付的;upfront=预付的;overhead=管理费用;inventory=库存;wholesale=批发;retail=零售;franchise=特许经营;royalty=版税;patent=专利;copyright=版权;trademark=商标;brand=品牌;marketing=营销;advertising=广告;negotiate=谈判;contract=合同;agreement=协议;deal=交易；协议;offer=报价；提供;bid=出价;auction=拍卖;"+
+"education=教育;intelligence=智力；情报;literacy=读写能力；素养;illiterate=文盲的;academic=学术的;professional=专业的;vocational=职业的;training=培训;seminar=研讨会;course=课程;class=班级；课程;grade=年级；成绩;exam=考试;test=测试;score=分数;fail=失败；不及格;pass=通过;graduate=毕业;degree=学位;diploma=文凭;certificate=证书;license=执照；许可;permit=许可;"+
+"society=社会;culture=文化;history=历史;future=未来;generation=一代人;tradition=传统;custom=习俗；定制的;religion=宗教;politics=政治;government=政府;election=选举;vote=投票;policy=政策;reform=改革;revolution=革命;war=战争;peace=和平;freedom=自由;justice=正义；司法;equality=平等;rights=权利;responsibility=责任;duty=职责；税;obligation=义务;"+
+"health=健康;healthy=健康的;illness=疾病;disease=疾病;pain=疼痛;medicine=药；医学;exercise=锻炼;food=食物;diet=饮食;weight=体重；重量;energy=能量；精力;strength=力量;body=身体;mind=头脑;brain=大脑;heart=心脏；内心;blood=血液;bone=骨头;skin=皮肤;"+
+"travel=旅行;trip=旅行；绊倒;journey=旅程;flight=航班；飞行;airport=机场;hotel=酒店;ticket=票;passport=护照;visa=签证;abroad=国外;foreign=外国的;international=国际的;language=语言;english=英语;chinese=中文;word=单词;sentence=句子;paragraph=段落;chapter=章节;page=页;author=作者;reader=读者;publish=出版;edition=版本;copy=副本；复制;"+
+"actually=实际上;basically=基本上;literally=字面地；简直;obviously=显然;clearly=清楚地;certainly=当然;definitely=肯定;probably=很可能;possibly=可能地;perhaps=也许;maybe=也许;somehow=不知怎么;sometimes=有时;somewhere=某处;someone=某人;something=某事;anyway=无论如何;anywhere=任何地方;anyone=任何人;anything=任何事;everywhere=到处;everyone=每个人;everything=一切;nowhere=无处;nobody=没人;nothing=什么都没有;whatever=无论什么;whenever=无论何时;wherever=无论何地;whoever=无论谁;however=然而;therefore=因此;moreover=而且;furthermore=此外;nevertheless=尽管如此;meanwhile=与此同时;otherwise=否则;besides=此外；除了;instead=反而;rather=宁愿；相当;quite=相当;fairly=相当；公平地;pretty=相当;almost=几乎;nearly=几乎;hardly=几乎不;barely=仅仅；几乎不;exactly=确切地;precisely=精确地;approximately=大约;roughly=大约；粗略地;mainly=主要地;mostly=主要地;particularly=特别地;especially=尤其;specifically=具体地;generally=通常;typically=典型地;normally=正常地;usually=通常;frequently=频繁地;occasionally=偶尔;rarely=很少;seldom=很少;always=总是;never=从不;ever=曾经;already=已经;yet=还；然而;still=仍然;just=刚刚；只是;recently=最近;lately=最近;soon=很快;later=以后;earlier=更早;finally=最后;eventually=最终;gradually=逐渐地;suddenly=突然;immediately=立即;quickly=迅速地;slowly=慢慢地;carefully=小心地;easily=容易地;hard=努力地；难的;well=好地；井;badly=糟糕地;seriously=严肃地;truly=真正地;really=真的;actually=实际上;basically=基本上";
+var DICT={};
+DICT_RAW.split(";").forEach(function(p){var i=p.indexOf("=");if(i>0)DICT[p.slice(0,i)]=p.slice(i+1);});
+</script>
+<script>
+"use strict";
+/* ============ 本地 PDF 解析（零依赖：自研 inflate + 文本提取） ============ */
+function inflateZlib(data){
+  var pos=0;
+  if(data.length>2&&(data[0]&0x0f)===8)pos=2; /* zlib 头 */
+  var bitBuf=0,bitCnt=0;
+  function bits(n){
+    while(bitCnt<n){bitBuf|=data[pos++]<<bitCnt;bitCnt+=8;}
+    var v=bitBuf&((1<<n)-1);bitBuf>>>=n;bitCnt-=n;return v;
+  }
+  function buildHuff(lengths){
+    var maxLen=0,i;for(i=0;i<lengths.length;i++)if(lengths[i]>maxLen)maxLen=lengths[i];
+    var blCount=new Array(maxLen+1).fill(0);
+    for(i=0;i<lengths.length;i++)if(lengths[i])blCount[lengths[i]]++;
+    var nextCode=new Array(maxLen+1).fill(0),code=0;
+    for(i=1;i<=maxLen;i++){code=(code+blCount[i-1])<<1;nextCode[i]=code;}
+    var map={};
+    for(i=0;i<lengths.length;i++){var l=lengths[i];if(l){map[(l<<16)|nextCode[l]]=i;nextCode[l]++;}}
+    return {map:map,maxLen:maxLen};
+  }
+  function decode(h){
+    var code=0;
+    for(var len=1;len<=h.maxLen;len++){
+      code=(code<<1)|bits(1);
+      var key=(len<<16)|code;
+      if(key in h.map)return h.map[key];
+    }
+    throw new Error("inflate: bad huffman code");
+  }
+  var LEN_BASE=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+  var LEN_EXTRA=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+  var DIST_BASE=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+  var DIST_EXTRA=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+  var CLEN_ORDER=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+  var out=[];
+  var finalBlock=false;
+  while(!finalBlock){
+    finalBlock=bits(1)===1;
+    var type=bits(2);
+    if(type===0){
+      bitBuf=0;bitCnt=0;
+      var len=data[pos]|(data[pos+1]<<8);pos+=4;
+      for(var i=0;i<len;i++)out.push(data[pos++]);
+    }else{
+      var litH,distH;
+      if(type===1){
+        var ll=new Array(288),j;
+        for(j=0;j<144;j++)ll[j]=8;for(j=144;j<256;j++)ll[j]=9;
+        for(j=256;j<280;j++)ll[j]=7;for(j=280;j<288;j++)ll[j]=8;
+        litH=buildHuff(ll);distH=buildHuff(new Array(30).fill(5));
+      }else if(type===2){
+        var hlit=bits(5)+257,hdist=bits(5)+1,hclen=bits(4)+4;
+        var cl=new Array(19).fill(0);
+        for(var k=0;k<hclen;k++)cl[CLEN_ORDER[k]]=bits(3);
+        var clH=buildHuff(cl);
+        var lengths=[];
+        while(lengths.length<hlit+hdist){
+          var sym=decode(clH);
+          if(sym<16)lengths.push(sym);
+          else if(sym===16){var rep=3+bits(2),prev=lengths[lengths.length-1];while(rep--)lengths.push(prev);}
+          else if(sym===17){var r2=3+bits(3);while(r2--)lengths.push(0);}
+          else{var r3=11+bits(7);while(r3--)lengths.push(0);}
+        }
+        litH=buildHuff(lengths.slice(0,hlit));
+        distH=buildHuff(lengths.slice(hlit,hlit+hdist));
+      }else throw new Error("inflate: bad block type");
+      while(true){
+        var s=decode(litH);
+        if(s<256)out.push(s);
+        else if(s===256)break;
+        else{
+          var li=s-257;
+          var length=LEN_BASE[li]+(LEN_EXTRA[li]?bits(LEN_EXTRA[li]):0);
+          var ds=decode(distH);
+          var dist=DIST_BASE[ds]+(DIST_EXTRA[ds]?bits(DIST_EXTRA[ds]):0);
+          var start=out.length-dist;
+          for(var m=0;m<length;m++)out.push(out[start+m]);
+        }
+      }
+    }
+  }
+  return new Uint8Array(out);
+}
+function bytesToLatin1(bytes){
+  var s="",CH=8192;
+  for(var i=0;i<bytes.length;i+=CH)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+  return s;
+}
+var CP1252={0x80:"\u20AC",0x82:"\u201A",0x83:"\u0192",0x84:"\u201E",0x85:"\u2026",0x86:"\u2020",0x87:"\u2021",0x88:"\u02C6",0x89:"\u2030",0x8A:"\u0160",0x8B:"\u2039",0x8C:"\u0152",0x8E:"\u017D",0x91:"\u2018",0x92:"\u2019",0x93:"\u201C",0x94:"\u201D",0x95:"\u2022",0x96:"\u2013",0x97:"\u2014",0x98:"\u02DC",0x99:"\u2122",0x9A:"\u0161",0x9B:"\u203A",0x9C:"\u0153",0x9E:"\u017E",0x9F:"\u0178"};
+function winAnsiByte(b){return CP1252[b]||String.fromCharCode(b);}
+
+function scanPdfObjects(bytes,text){
+  var objects=new Map();
+  var re=/(\d+)\s+(\d+)\s+obj\b/g,m;
+  while((m=re.exec(text))!==null){
+    var id=parseInt(m[1],10),start=re.lastIndex;
+    var endobj=text.indexOf("endobj",start);
+    if(endobj<0)break;
+    var streamIdx=text.indexOf("stream",start);
+    if(streamIdx>=0&&streamIdx<endobj){
+      var dict=text.slice(start,streamIdx);
+      var sStart=streamIdx+6;
+      if(text[sStart]==="\r"&&text[sStart+1]==="\n")sStart+=2;
+      else if(text[sStart]==="\n"||text[sStart]==="\r")sStart+=1;
+      var lenM=dict.match(/\/Length\s+(\d+)(?!\s+\d+\s+R)/);
+      var sEnd;
+      if(lenM){sEnd=sStart+parseInt(lenM[1],10);}
+      else{
+        sEnd=text.indexOf("endstream",sStart);
+        if(sEnd<0)sEnd=endobj;
+        while(sEnd>sStart&&(text[sEnd-1]==="\n"||text[sEnd-1]==="\r"))sEnd--;
+      }
+      objects.set(id,{dict:dict,stream:bytes.slice(sStart,sEnd)});
+      var after=text.indexOf("endobj",sEnd);
+      re.lastIndex=after>=0?after+6:sEnd;
+    }else{
+      objects.set(id,{dict:text.slice(start,endobj),stream:null});
+      re.lastIndex=endobj+6;
+    }
+  }
+  return objects;
+}
+function decodeStream(obj){
+  if(!obj||!obj.stream)return null;
+  if(/FlateDecode/.test(obj.dict)){
+    try{return inflateZlib(obj.stream);}catch(e){return null;}
+  }
+  if(/\/Filter\b/.test(obj.dict))return null; /* 其他过滤器（图片等）不处理 */
+  return obj.stream;
+}
+function expandObjectStreams(objects){
+  objects.forEach(function(obj){
+    if(!/\/Type\s*\/ObjStm\b/.test(obj.dict))return;
+    var data=decodeStream(obj);if(!data)return;
+    var firstM=obj.dict.match(/\/First\s+(\d+)/),nM=obj.dict.match(/\/N\s+(\d+)/);
+    if(!firstM||!nM)return;
+    var first=parseInt(firstM[1],10),n=parseInt(nM[1],10);
+    var header=bytesToLatin1(data.subarray(0,first)).trim().split(/\s+/).map(Number);
+    var body=bytesToLatin1(data.subarray(first));
+    for(var i=0;i<n;i++){
+      var id=header[i*2],off=header[i*2+1];
+      var end=(i+1<n)?header[(i+1)*2+1]:body.length;
+      if(!objects.has(id))objects.set(id,{dict:body.slice(off,end),stream:null});
+    }
+  });
+}
+function dictRef(dict,key){
+  var m=dict.match(new RegExp("\\/"+key+"\\s+(\\d+)\\s+\\d+\\s+R"));
+  return m?parseInt(m[1],10):null;
+}
+function balancedDict(s,from){
+  var i=s.indexOf("<<",from);if(i<0)return null;
+  var depth=0;
+  for(var j=i;j<s.length-1;j++){
+    if(s[j]==="<"&&s[j+1]==="<"){depth++;j++;}
+    else if(s[j]===">"&&s[j+1]===">"){depth--;j++;if(depth===0)return s.slice(i,j+1);}
+  }
+  return s.slice(i);
+}
+function parseCMap(text){
+  var map=new Map(),codeLen=1,m;
+  var bf=/beginbfchar([\s\S]*?)endbfchar/g;
+  while((m=bf.exec(text))!==null){
+    var pair=/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g,p;
+    while((p=pair.exec(m[1]))!==null){
+      codeLen=Math.max(codeLen,p[1].length/2);
+      map.set(parseInt(p[1],16),hexToUnicode(p[2]));
+    }
+  }
+  var br=/beginbfrange([\s\S]*?)endbfrange/g;
+  while((m=br.exec(text))!==null){
+    var line=/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*(<([0-9A-Fa-f]+)>|\[([^\]]*)\])/g,p2;
+    while((p2=line.exec(m[1]))!==null){
+      var lo=parseInt(p2[1],16),hi=parseInt(p2[2],16);
+      codeLen=Math.max(codeLen,p2[1].length/2);
+      if(p2[4]){
+        var base=parseInt(p2[4],16),digits=p2[4].length;
+        for(var c=lo;c<=hi&&c-lo<70000;c++){
+          var hex=(base+(c-lo)).toString(16);
+          while(hex.length<digits)hex="0"+hex;
+          map.set(c,hexToUnicode(hex));
+        }
+      }else if(p2[5]){
+        var items=p2[5].match(/<([0-9A-Fa-f]+)>/g)||[];
+        for(var c2=lo;c2<=hi&&c2-lo<items.length;c2++)
+          map.set(c2,hexToUnicode(items[c2-lo].slice(1,-1)));
+      }
+    }
+  }
+  return {map:map,codeLen:codeLen};
+}
+function hexToUnicode(hex){
+  var s="";
+  if(hex.length%4===0&&hex.length>=4){
+    for(var i=0;i<hex.length;i+=4)s+=String.fromCharCode(parseInt(hex.substr(i,4),16));
+  }else{
+    for(var j=0;j+1<hex.length;j+=2)s+=String.fromCharCode(parseInt(hex.substr(j,2),16));
+  }
+  return s;
+}
+function buildFont(objects,fontId,cache){
+  if(cache.has(fontId))return cache.get(fontId);
+  var obj=objects.get(fontId);
+  var font={cmap:null,codeLen:1,undecodable:false};
+  if(obj){
+    var tu=dictRef(obj.dict,"ToUnicode");
+    if(tu&&objects.has(tu)){
+      var data=decodeStream(objects.get(tu));
+      if(data){var cm=parseCMap(bytesToLatin1(data));if(cm.map.size){font.cmap=cm.map;font.codeLen=cm.codeLen;}}
+    }
+    if(!font.cmap&&(/\/Type0\b/.test(obj.dict)||/Identity/.test(obj.dict))){
+      /* Type0 字体无 ToUnicode 时字节是字形编号，无法还原 */
+      var desc=dictRef(obj.dict,"DescendantFonts");
+      font.undecodable=true;
+    }
+    if(!font.cmap&&/\/Subtype\s*\/Type0\b/.test(obj.dict))font.undecodable=true;
+  }
+  cache.set(fontId,font);
+  return font;
+}
+function decodeTextBytes(bytes,font,stats){
+  var out="",i;
+  if(font&&font.cmap){
+    var cl=font.codeLen;
+    for(i=0;i+cl<=bytes.length;i+=cl){
+      var code=0;for(var k=0;k<cl;k++)code=(code<<8)|bytes[i+k];
+      var u=font.cmap.get(code);
+      if(u!==undefined)out+=u;
+      else if(code===0x20||code===0xA0)out+=" ";
+      else if(cl===2&&(bytes[i+1]>=32&&bytes[i+1]<127)&&bytes[i]===0)out+=String.fromCharCode(bytes[i+1]);
+    }
+    return out;
+  }
+  if(font&&font.undecodable){stats.undecodable+=bytes.length;return "";}
+  for(i=0;i<bytes.length;i++)out+=winAnsiByte(bytes[i]);
+  return out;
+}
+function tokenizeContent(s){
+  var toks=[],i=0,n=s.length;
+  while(i<n){
+    var c=s[i];
+    if(c==="%" ){while(i<n&&s[i]!=="\n")i++;continue;}
+    if(c===" "||c==="\n"||c==="\r"||c==="\t"||c==="\f"||c==="\0"){i++;continue;}
+    if(c==="("){
+      i++;var bytes=[],depth=1;
+      while(i<n&&depth>0){
+        var ch=s[i];
+        if(ch==="\\"){
+          var nx=s[i+1];
+          if(nx==="n"){bytes.push(10);i+=2;}
+          else if(nx==="r"){bytes.push(13);i+=2;}
+          else if(nx==="t"){bytes.push(9);i+=2;}
+          else if(nx==="b"){bytes.push(8);i+=2;}
+          else if(nx==="f"){bytes.push(12);i+=2;}
+          else if(nx==="("||nx===")"||nx==="\\"){bytes.push(nx.charCodeAt(0));i+=2;}
+          else if(nx>="0"&&nx<="7"){
+            var oct=nx;i+=2;
+            for(var q=0;q<2&&s[i]>="0"&&s[i]<="7";q++){oct+=s[i];i++;}
+            bytes.push(parseInt(oct,8)&0xff);
+          }
+          else if(nx==="\n"){i+=2;}
+          else if(nx==="\r"){i+=2;if(s[i]==="\n")i++;}
+          else{bytes.push(nx.charCodeAt(0));i+=2;}
+        }else if(ch==="("){depth++;bytes.push(40);i++;}
+        else if(ch===")"){depth--;if(depth>0)bytes.push(41);i++;}
+        else{bytes.push(ch.charCodeAt(0)&0xff);i++;}
+      }
+      toks.push({t:"str",bytes:new Uint8Array(bytes)});continue;
+    }
+    if(c==="<"){
+      if(s[i+1]==="<"){var d=balancedDict(s,i);toks.push({t:"dict"});i+=d?d.length:2;continue;}
+      var end=s.indexOf(">",i);if(end<0)break;
+      var hex=s.slice(i+1,end).replace(/\s+/g,"");
+      if(hex.length%2)hex+="0";
+      var hb=new Uint8Array(hex.length/2);
+      for(var h=0;h<hb.length;h++)hb[h]=parseInt(hex.substr(h*2,2),16);
+      toks.push({t:"str",bytes:hb});i=end+1;continue;
+    }
+    if(c==="["){
+      i++;var items=[];
+      var depthA=1,startA=i;
+      /* 先找匹配的 ]（字符串内可能有 ]，需跳过字符串） */
+      var j=i;
+      while(j<n&&depthA>0){
+        if(s[j]==="("){var dd=1;j++;while(j<n&&dd>0){if(s[j]==="\\")j+=2;else if(s[j]==="("){dd++;j++;}else if(s[j]===")"){dd--;j++;}else j++;}}
+        else if(s[j]==="["){depthA++;j++;}
+        else if(s[j]==="]"){depthA--;j++;}
+        else j++;
+      }
+      var inner=tokenizeContent(s.slice(startA,j-1));
+      toks.push({t:"arr",items:inner});i=j;continue;
+    }
+    if(c==="/"){
+      var m1=/^\/([^\s\/<>\[\](){}%]+)/.exec(s.slice(i,i+80));
+      if(m1){toks.push({t:"name",v:m1[1]});i+=m1[0].length;continue;}
+      i++;continue;
+    }
+    var mNum=/^[+-]?(\d+\.?\d*|\.\d+)/.exec(s.slice(i,i+30));
+    if(mNum&&(c>="0"&&c<="9"||c==="+"||c==="-"||c===".")){
+      toks.push({t:"num",v:parseFloat(mNum[0])});i+=mNum[0].length;continue;
+    }
+    var mOp=/^[A-Za-z'"]+[*]?/.exec(s.slice(i,i+10));
+    if(mOp){toks.push({t:"op",v:mOp[0]});i+=mOp[0].length;continue;}
+    i++;
+  }
+  return toks;
+}
+function extractPageText(contentStr,fontMap,objects,fontCache,stats){
+  var toks=tokenizeContent(contentStr);
+  var stack=[],out="",curFont=null;
+  function show(bytes){
+    var f=curFont?fontMap[curFont]:null;
+    out+=decodeTextBytes(bytes,f,stats);
+  }
+  for(var i=0;i<toks.length;i++){
+    var tk=toks[i];
+    if(tk.t!=="op"){stack.push(tk);continue;}
+    var op=tk.v;
+    if(op==="Tf"){
+      var nm=stack.filter(function(x){return x.t==="name";}).pop();
+      if(nm)curFont=nm.v;
+    }else if(op==="Tj"||op==="'"||op==='"'){
+      var st=stack.filter(function(x){return x.t==="str";}).pop();
+      if(op!=="Tj")out+="\n";
+      if(st)show(st.bytes);
+    }else if(op==="TJ"){
+      var arr=stack.filter(function(x){return x.t==="arr";}).pop();
+      if(arr){
+        arr.items.forEach(function(it){
+          if(it.t==="str")show(it.bytes);
+          else if(it.t==="num"&&it.v<-180)out+=" ";
+        });
+      }
+    }else if(op==="Td"||op==="TD"||op==="T*"||op==="ET"){
+      out+="\n";
+    }else if(op==="Tm"){
+      out+="\n";
+    }
+    stack=[];
+  }
+  return out;
+}
+function pageFontMap(objects,pageDict,inheritedRes){
+  var resDict=null;
+  var resRef=dictRef(pageDict,"Resources");
+  if(resRef&&objects.has(resRef))resDict=objects.get(resRef).dict;
+  else{
+    var idx=pageDict.indexOf("/Resources");
+    if(idx>=0)resDict=balancedDict(pageDict,idx);
+  }
+  if(!resDict)resDict=inheritedRes;
+  var map={};
+  if(!resDict)return {map:map,resDict:null};
+  var fontDict=null;
+  var fRef=dictRef(resDict,"Font");
+  if(fRef&&objects.has(fRef))fontDict=objects.get(fRef).dict;
+  else{
+    var fi=resDict.indexOf("/Font");
+    if(fi>=0)fontDict=balancedDict(resDict,fi);
+  }
+  if(fontDict){
+    var re=/\/([A-Za-z0-9_\-\.]+)\s+(\d+)\s+\d+\s+R/g,m;
+    var cache=pageFontMap._cache||(pageFontMap._cache=new Map());
+    while((m=re.exec(fontDict))!==null)map[m[1]]=buildFont(objects,parseInt(m[2],10),cache);
+  }
+  return {map:map,resDict:resDict};
+}
+function collectPages(objects){
+  var catalog=null;
+  objects.forEach(function(obj){if(/\/Type\s*\/Catalog\b/.test(obj.dict))catalog=obj;});
+  var pages=[];
+  function walk(id,inheritedRes,depth){
+    if(depth>30||!objects.has(id))return;
+    var obj=objects.get(id);
+    var resInfo=pageFontMap(objects,obj.dict,inheritedRes);
+    if(/\/Type\s*\/Page\b/.test(obj.dict)&&!/\/Type\s*\/Pages\b/.test(obj.dict)){
+      pages.push({id:id,dict:obj.dict,resDict:resInfo.resDict});
+      return;
+    }
+    var kidsM=obj.dict.match(/\/Kids\s*\[([^\]]*)\]/);
+    if(kidsM){
+      var refs=kidsM[1].match(/(\d+)\s+\d+\s+R/g)||[];
+      refs.forEach(function(r){walk(parseInt(r,10),resInfo.resDict,depth+1);});
+    }
+  }
+  if(catalog){
+    var root=dictRef(catalog.dict,"Pages");
+    if(root)walk(root,null,0);
+  }
+  if(!pages.length){
+    objects.forEach(function(obj,id){
+      if(/\/Type\s*\/Page\b/.test(obj.dict)&&!/\/Type\s*\/Pages\b/.test(obj.dict))
+        pages.push({id:id,dict:obj.dict,resDict:null});
+    });
+  }
+  return pages;
+}
+function cleanBookText(pageTexts){
+  /* 去掉反复出现的页眉/页脚行 */
+  var freq={};
+  var pageLines=pageTexts.map(function(t){
+    return t.split("\n").map(function(l){return l.replace(/\s+/g," ").trim();}).filter(Boolean);
+  });
+  pageLines.forEach(function(lines){
+    var seen={};
+    lines.forEach(function(l){if(l.length<=70&&!seen[l]){seen[l]=1;freq[l]=(freq[l]||0)+1;}});
+  });
+  var threshold=Math.max(5,pageTexts.length*0.3);
+  var out=[];
+  pageLines.forEach(function(lines){
+    var paras=[],cur="";
+    lines.forEach(function(l){
+      if(freq[l]>=threshold)return;
+      if(/^\d{1,4}$/.test(l))return;
+      var isHeading=l.length<70&&(/^(chapter|part|section)\b/i.test(l)||(l===l.toUpperCase()&&/[A-Z]{3,}/.test(l)));
+      if(isHeading){
+        if(cur){paras.push(cur);cur="";}
+        paras.push(l);return;
+      }
+      if(!cur)cur=l;
+      else if(cur.endsWith("-")&&/[a-z]$/.test(cur.slice(0,-1)))cur=cur.slice(0,-1)+l;
+      else cur+=" "+l;
+      if(/[.!?:"”']$/.test(l)&&l.length<95&&cur.length>140){paras.push(cur);cur="";}
+    });
+    if(cur)paras.push(cur);
+    if(paras.length)out.push(paras.join("\n\n"));
+  });
+  return out.join("\n\n").replace(/\u0000/g,"").replace(/[ \t]+/g," ").trim();
+}
+async function parsePdfFile(file,onProgress){
+  var buf=await file.arrayBuffer();
+  var bytes=new Uint8Array(buf);
+  var head=bytesToLatin1(bytes.subarray(0,1024));
+  if(head.indexOf("%PDF")<0)throw new Error("这不是 PDF 文件，请确认选对了文件。");
+  var text=bytesToLatin1(bytes);
+  var tail=text.slice(Math.max(0,text.length-4096));
+  if(/\/Encrypt\b/.test(tail)||/\/Filter\s*\/Standard\b/.test(text))
+    throw new Error("这份 PDF 有加密/密码保护，无法在本地解析。请先用阅读器去掉密码，或改用粘贴文本导入。");
+  onProgress&&onProgress(0.02,"正在读取 PDF 结构…");
+  var objects=scanPdfObjects(bytes,text);
+  if(!objects.size)throw new Error("PDF 结构损坏，没能读出任何内容。可以换一份文件，或改用粘贴文本导入。");
+  expandObjectStreams(objects);
+  var pages=collectPages(objects);
+  if(!pages.length)throw new Error("没找到 PDF 的页面，文件可能已损坏。");
+  var stats={undecodable:0};
+  var pageTexts=[];
+  for(var pi=0;pi<pages.length;pi++){
+    var page=pages[pi];
+    var fontInfo=pageFontMap(objects,page.dict,page.resDict);
+    var contentIds=[];
+    var cRef=dictRef(page.dict,"Contents");
+    if(cRef)contentIds=[cRef];
+    else{
+      var arrM=page.dict.match(/\/Contents\s*\[([^\]]*)\]/);
+      if(arrM)contentIds=(arrM[1].match(/(\d+)\s+\d+\s+R/g)||[]).map(function(r){return parseInt(r,10);});
+    }
+    var contentStr="";
+    contentIds.forEach(function(cid){
+      var data=decodeStream(objects.get(cid));
+      if(data)contentStr+=bytesToLatin1(data)+"\n";
+    });
+    pageTexts.push(contentStr?extractPageText(contentStr,fontInfo.map,objects,null,stats):"");
+    if(pi%4===0||pi===pages.length-1){
+      onProgress&&onProgress(0.05+0.9*(pi+1)/pages.length,"正在提取文字：第 "+(pi+1)+" / "+pages.length+" 页");
+      await new Promise(function(r){setTimeout(r,0);});
+    }
+  }
+  var cleaned=cleanBookText(pageTexts);
+  var words=(cleaned.match(/[A-Za-z]+(?:['’][A-Za-z]+)?/g)||[]).length;
+  if(words<50){
+    if(stats.undecodable>200)
+      throw new Error("这份 PDF 的字体没有文字映射表，提取不出可读文字。建议改用粘贴文本或 .txt 导入。");
+    throw new Error("这份 PDF 几乎提取不到文字，应该是扫描图片版（没有文字层）。请换带文字层的版本，或改用粘贴文本导入。");
+  }
+  return {text:cleaned,pages:pages.length,words:words};
+}
+</script>
+<script>
+"use strict";
+/* ============ 应用逻辑（全部本地运行，数据只存本机浏览器） ============ */
+var $app=document.getElementById("app");
+var $sheet=document.getElementById("sheetRoot");
+var $overlay=document.getElementById("overlayRoot");
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function el(id){return document.getElementById(id);}
+
+/* ---------- 本地存储：IndexedDB 优先，localStorage 兜底 ---------- */
+var storeMode="memory";
+var idbPromise=null;
+function idbOpen(){
+  if(idbPromise)return idbPromise;
+  idbPromise=new Promise(function(resolve,reject){
+    if(!window.indexedDB)return reject(new Error("no idb"));
+    var req=indexedDB.open("reading-english-tablet",1);
+    req.onupgradeneeded=function(){req.result.createObjectStore("kv");};
+    req.onsuccess=function(){resolve(req.result);};
+    req.onerror=function(){reject(req.error);};
+  });
+  return idbPromise;
+}
+function idbGet(key){
+  return idbOpen().then(function(db){
+    return new Promise(function(resolve,reject){
+      var tx=db.transaction("kv","readonly").objectStore("kv").get(key);
+      tx.onsuccess=function(){resolve(tx.result);};
+      tx.onerror=function(){reject(tx.error);};
+    });
+  });
+}
+function idbSet(key,val){
+  return idbOpen().then(function(db){
+    return new Promise(function(resolve,reject){
+      var tx=db.transaction("kv","readwrite").objectStore("kv").put(val,key);
+      tx.onsuccess=function(){resolve();};
+      tx.onerror=function(){reject(tx.error);};
+    });
+  });
+}
+function idbDel(key){
+  return idbOpen().then(function(db){
+    return new Promise(function(resolve,reject){
+      var tx=db.transaction("kv","readwrite").objectStore("kv").delete(key);
+      tx.onsuccess=function(){resolve();};
+      tx.onerror=function(){reject(tx.error);};
+    });
+  });
+}
+var saveTimer=null;
+function persistState(){
+  state._savedAt=Date.now();
+  var payload=JSON.stringify(state);
+  idbSet("state",payload).then(function(){storeMode="indexeddb";}).catch(function(){
+    try{localStorage.setItem("reading-english-state",payload);storeMode="localstorage";}
+    catch(e){storeMode="memory";}
+  });
+}
+function saveState(immediate){
+  clearTimeout(saveTimer);
+  if(immediate){persistState();return;}
+  saveTimer=setTimeout(persistState,600);
+}
+window.addEventListener("beforeunload",function(){
+  if(!state.text)return;
+  try{state._savedAt=Date.now();localStorage.setItem("reading-english-state",JSON.stringify(state));}catch(e){}
+});
+function loadState(){
+  var fromLs=null;
+  try{
+    var v=localStorage.getItem("reading-english-state");
+    if(v)fromLs=JSON.parse(v);
+  }catch(e){}
+  return idbGet("state").then(function(v){
+    var fromIdb=v?JSON.parse(v):null;
+    if(fromIdb&&fromLs)return (fromLs._savedAt||0)>(fromIdb._savedAt||0)?fromLs:fromIdb;
+    if(fromIdb){storeMode="indexeddb";return fromIdb;}
+    if(fromLs)storeMode="localstorage";
+    return fromLs;
+  }).catch(function(){return fromLs;});
+}
+
+/* ---------- 状态 ---------- */
+function freshState(){
+  return {title:"",text:"",wordsPerDay:1000,day:0,completed:{},vocab:[],retells:{},lookups:{},quizScores:{}};
+}
+var state=freshState();
+var ui={tab:"terms",rate:0.85,playing:false,playIdx:-1,quizAnswers:{},quizChecked:false,msg:"",err:""};
+var segments=[]; /* [{start,end,words}] 字符偏移 */
+var segCache={day:-1,sentences:[],text:""};
+
+var WORD_RE=/[A-Za-z]+(?:['’][A-Za-z]+)?|\d+(?:[.,]\d+)?/g;
+function countWords(text){var m=text.match(WORD_RE);return m?m.length:0;}
+function buildSegments(){
+  segments=[];
+  if(!state.text)return;
+  var per=state.wordsPerDay;
+  var re=new RegExp(WORD_RE.source,"g"),m,count=0,segStart=0,lastEnd=0;
+  var tokens=[];
+  while((m=re.exec(state.text))!==null)tokens.push({s:m.index,e:m.index+m[0].length});
+  var i=0;
+  while(i<tokens.length){
+    var startTok=i;
+    var endTok=Math.min(tokens.length,startTok+per);
+    /* 向后吸附到句末（最多多走 90 词），让每天读完一个完整意思 */
+    if(endTok<tokens.length){
+      var limit=Math.min(tokens.length,endTok+90);
+      for(var j=endTok;j<limit;j++){
+        var between=state.text.slice(tokens[j-1].e,tokens[j].s);
+        if(/[.!?]["”']?\s*$/.test(between)||/\n\s*\n/.test(between)){endTok=j;break;}
+      }
+    }
+    var startChar=startTok===0?0:tokens[startTok].s;
+    var endChar=endTok<tokens.length?tokens[endTok].s:state.text.length;
+    segments.push({start:startChar,end:endChar,words:endTok-startTok,wordStart:startTok});
+    i=endTok;
+  }
+  if(state.day>=segments.length)state.day=Math.max(0,segments.length-1);
+  segCache.day=-1;
+}
+function segText(day){
+  var seg=segments[day];if(!seg)return "";
+  return state.text.slice(seg.start,seg.end).trim();
+}
+function splitSentences(text){
+  var parts=[],re=/[^.!?\n]+(?:[.!?]+["”']?|$)/g,m;
+  var raw=text.replace(/\n+/g," ");
+  while((m=re.exec(raw))!==null){
+    var s=m[0].trim();
+    if(s&&/[A-Za-z]/.test(s))parts.push(s);
+  }
+  return parts.length?parts:[raw.trim()];
+}
+function currentSentences(){
+  if(segCache.day!==state.day){
+    segCache={day:state.day,text:segText(state.day),sentences:splitSentences(segText(state.day))};
+  }
+  return segCache.sentences;
+}
+
+/* ---------- 查词 ---------- */
+function lemmaCandidates(w){
+  var c=[w];
+  if(w.endsWith("'s")||w.endsWith("’s"))c.push(w.slice(0,-2));
+  if(w.endsWith("ies")&&w.length>4)c.push(w.slice(0,-3)+"y");
+  if(w.endsWith("es")&&w.length>3)c.push(w.slice(0,-2));
+  if(w.endsWith("s")&&w.length>2)c.push(w.slice(0,-1));
+  if(w.endsWith("ing")&&w.length>5){c.push(w.slice(0,-3));c.push(w.slice(0,-3)+"e");
+    var b=w.slice(0,-3);if(b.length>2&&b[b.length-1]===b[b.length-2])c.push(b.slice(0,-1));}
+  if(w.endsWith("ed")&&w.length>4){c.push(w.slice(0,-2));c.push(w.slice(0,-1));
+    var b2=w.slice(0,-2);if(b2.length>2&&b2[b2.length-1]===b2[b2.length-2])c.push(b2.slice(0,-1));}
+  if(w.endsWith("ly")&&w.length>4)c.push(w.slice(0,-2));
+  if(w.endsWith("er")&&w.length>4){c.push(w.slice(0,-2));c.push(w.slice(0,-1));}
+  if(w.endsWith("est")&&w.length>5){c.push(w.slice(0,-3));c.push(w.slice(0,-2));}
+  if(w.endsWith("ness"))c.push(w.slice(0,-4));
+  if(w.endsWith("ment"))c.push(w.slice(0,-4));
+  if(w.endsWith("tion"))c.push(w.slice(0,-4)+"te");
+  return c;
+}
+function lookupWord(raw){
+  var w=raw.toLowerCase().replace(/’/g,"'");
+  var cands=lemmaCandidates(w);
+  for(var i=0;i<cands.length;i++){
+    if(DICT[cands[i]])return {word:raw,lemma:cands[i],def:DICT[cands[i]],found:true};
+  }
+  for(var t=0;t<TERMS.length;t++){
+    if(TERMS[t][0]===w)return {word:raw,lemma:w,def:TERMS[t][1]+" — "+TERMS[t][2],found:true};
+  }
+  return {word:raw,lemma:w,def:"",found:false};
+}
+function vocabSet(){
+  var s={};
+  state.vocab.forEach(function(v){s[v.lemma]=1;s[v.word.toLowerCase()]=1;});
+  return s;
+}
+function sentenceOf(wordLower){
+  var sents=currentSentences();
+  for(var i=0;i<sents.length;i++){
+    if(new RegExp("\\b"+wordLower.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(sents[i]))return sents[i];
+  }
+  return "";
+}
+
+/* ---------- 导入 ---------- */
+function showProgress(pct,msg){
+  $overlay.innerHTML='<div class="overlay"><div class="box"><h2>正在导入</h2>'+
+    '<div class="progress"><i style="width:'+Math.round(pct*100)+'%"></i></div>'+
+    '<p class="sub">'+esc(msg)+'</p><p class="sub">全程只在你这台设备上解析，不上传。</p></div></div>';
+}
+function hideProgress(){$overlay.innerHTML="";}
+function adoptBook(title,text){
+  state=freshState();
+  state.title=title||"未命名";
+  state.text=text;
+  buildSegments();
+  ui.tab="terms";ui.msg="导入成功：《"+state.title+"》共 "+countWords(text).toLocaleString()+" 词，按每天 "+state.wordsPerDay+" 词约 "+segments.length+" 天读完。";
+  ui.err="";
+  saveState(true);render();
+  window.scrollTo(0,0);
+}
+async function importPdf(file){
+  ui.err="";ui.msg="";
+  showProgress(0.01,"正在打开文件…");
+  try{
+    var res=await parsePdfFile(file,function(p,msg){showProgress(p,msg);});
+    hideProgress();
+    adoptBook(file.name.replace(/\.pdf$/i,""),res.text);
+  }catch(e){
+    hideProgress();
+    ui.err=e.message||"导入失败，请换一份文件试试。";
+    render();
+  }
+}
+function importTextFile(file){
+  var reader=new FileReader();
+  reader.onload=function(){
+    var text=String(reader.result||"").trim();
+    if(countWords(text)<50){ui.err="这个 .txt 里文字太少（少于 50 词），确认一下文件内容。";render();return;}
+    adoptBook(file.name.replace(/\.txt$/i,""),text);
+  };
+  reader.onerror=function(){ui.err="读取文件失败，请重试。";render();};
+  reader.readAsText(file);
+}
+
+/* ---------- 跟听 ---------- */
+function stopSpeech(){
+  ui.playing=false;ui.playIdx=-1;
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  document.querySelectorAll(".sent.playing").forEach(function(n){n.classList.remove("playing");});
+  var btn=el("playBtn");if(btn)btn.textContent="▶ 从头跟听";
+}
+function speakFrom(idx){
+  if(!window.speechSynthesis){ui.err="这个浏览器不支持语音朗读，换 Safari / Chrome 试试。";render();return;}
+  var sents=currentSentences();
+  stopSpeech();
+  ui.playing=true;
+  var btn=el("playBtn");if(btn)btn.textContent="⏸ 停止";
+  function speakOne(i){
+    if(!ui.playing||i>=sents.length){stopSpeech();return;}
+    ui.playIdx=i;
+    document.querySelectorAll(".sent").forEach(function(n,ni){
+      n.classList.toggle("playing",ni===i);
+      if(ni===i)n.scrollIntoView({block:"center",behavior:"smooth"});
+    });
+    var u=new SpeechSynthesisUtterance(sents[i]);
+    u.lang="en-US";u.rate=ui.rate;
+    var voices=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang);});
+    if(voices.length)u.voice=voices.find(function(v){return /en[-_]US/i.test(v.lang);})||voices[0];
+    u.onend=function(){if(ui.playing)speakOne(i+1);};
+    u.onerror=function(){if(ui.playing)speakOne(i+1);};
+    speechSynthesis.speak(u);
+  }
+  speakOne(idx);
+}
+
+/* ---------- 理解自测（本机生成） ---------- */
+var STOP={the:1,and:1,that:1,with:1,from:1,this:1,have:1,were:1,will:1,would:1,there:1,their:1,what:1,when:1,which:1,about:1,into:1,than:1,then:1,them:1,these:1,those:1,been:1,being:1,also:1,just:1,like:1,more:1,most:1,some:1,such:1,only:1,over:1,very:1,after:1,before:1,because:1,through:1,where:1,while:1};
+function seededRand(seed){
+  var s=seed%2147483647;if(s<=0)s+=2147483646;
+  return function(){s=s*16807%2147483647;return (s-1)/2147483646;};
+}
+function buildQuiz(){
+  var sents=currentSentences().filter(function(s){
+    var w=s.match(/[A-Za-z]+/g)||[];
+    return w.length>=7&&w.length<=30;
+  });
+  var rand=seededRand(12345+state.day*997+state.text.length);
+  var pool=[];
+  sents.forEach(function(s){
+    var words=s.match(/[A-Za-z]+(?:['’][A-Za-z]+)?/g)||[];
+    var cands=words.filter(function(w){return w.length>=5&&!STOP[w.toLowerCase()]&&lookupWord(w).found;});
+    if(cands.length)pool.push({sent:s,word:cands[Math.floor(rand()*cands.length)]});
+  });
+  /* 洗牌取 5 题 */
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(rand()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+  var dictKeys=Object.keys(DICT).filter(function(k){return k.length>=5&&!STOP[k];});
+  return pool.slice(0,5).map(function(q){
+    var answer=q.word;
+    var opts=[answer],guard=0;
+    while(opts.length<4&&guard++<80){
+      var cand=dictKeys[Math.floor(rand()*dictKeys.length)];
+      if(opts.indexOf(cand)<0&&cand.toLowerCase()!==answer.toLowerCase())opts.push(cand);
+    }
+    for(var i2=opts.length-1;i2>0;i2--){var j2=Math.floor(rand()*(i2+1));var t2=opts[i2];opts[i2]=opts[j2];opts[j2]=t2;}
+    var blanked=q.sent.replace(new RegExp("\\b"+answer.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b"),"_____");
+    return {sent:blanked,answer:answer,opts:opts,def:lookupWord(answer).def};
+  });
+}
+
+/* ---------- 渲染 ---------- */
+function tabsHtml(){
+  var tabs=[["terms","① 术语预习"],["listen","② 跟听"],["read","③ 自读点查"],["quiz","④ 理解自测"],["retell","⑤ 复述打卡"],["vocab","生词本 ("+state.vocab.length+")"]];
+  return '<div class="tabs">'+tabs.map(function(t){
+    return '<button data-tab="'+t[0]+'" class="'+(ui.tab===t[0]?"on":"")+'">'+t[1]+'</button>';
+  }).join("")+"</div>";
+}
+function headerHtml(){
+  var total=countWords(state.text);
+  var doneCount=Object.keys(state.completed).length;
+  var pct=segments.length?Math.round(doneCount/segments.length*100):0;
+  var h='<div class="topbar"><div><h1>'+esc(state.title)+'</h1>'+
+    '<div class="sub">读书学英语 · 每天一段，五步走完</div></div>'+
+    '<div class="row"><button class="small" id="prevDay" '+(state.day<=0?"disabled":"")+'>← 前一天</button>'+
+    '<button class="small" id="nextDay" '+(state.day>=segments.length-1?"disabled":"")+'>后一天 →</button></div></div>';
+  h+='<div class="stats"><span class="stat">第 '+(state.day+1)+' / '+segments.length+' 天</span>'+
+     '<span class="stat plain">本段 '+(segments[state.day]?segments[state.day].words:0)+' 词</span>'+
+     '<span class="stat plain">全书 '+total.toLocaleString()+' 词</span>'+
+     '<span class="stat plain">已打卡 '+doneCount+' 天</span>'+
+     (state.completed[state.day]?'<span class="stat">今天已完成 ✓</span>':"")+"</div>";
+  h+='<div class="progress"><i style="width:'+pct+'%"></i></div>';
+  h+='<div class="row spread" style="margin-top:10px"><div class="row"><span class="sub">每天词数</span>'+
+     '<span class="seg">'+[800,1000,1500].map(function(n){
+       return '<button data-wpd="'+n+'" class="'+(state.wordsPerDay===n?"on":"")+'">'+n+'</button>';
+     }).join("")+'</span></div>'+
+     '<div class="row"><button class="small ghost" id="replaceBook">换一本书</button>'+
+     '<button class="small ghost" id="deleteBook">删除本书</button></div></div>';
+  return h;
+}
+function termsHtml(){
+  var text=segText(state.day).toLowerCase();
+  var hits=TERMS.filter(function(t){return text.indexOf(t[0])>=0;});
+  var h='<div class="card"><h2>① 术语预习</h2>';
+  if(hits.length){
+    h+='<p class="sub">本段出现的理财术语，先混个脸熟，读的时候就不卡了：</p>';
+    h+=hits.map(function(t){
+      return '<div class="term hit"><span class="en">'+esc(t[0])+'</span><span class="zh">'+esc(t[1])+'</span><span class="tag">本段出现</span><div class="desc">'+esc(t[2])+'</div></div>';
+    }).join("");
+  }else{
+    h+='<p class="sub">本段没有出现术语表里的词，直接进入跟听就行。</p>';
+  }
+  h+='<details><summary>全部 '+TERMS.length+' 个理财核心术语</summary>'+
+     TERMS.map(function(t){
+       return '<div class="term"><span class="en">'+esc(t[0])+'</span><span class="zh">'+esc(t[1])+'</span><div class="desc">'+esc(t[2])+'</div></div>';
+     }).join("")+"</details></div>";
+  return h;
+}
+function listenHtml(){
+  var sents=currentSentences();
+  var h='<div class="card"><h2>② 跟听</h2>'+
+    '<div class="row" style="margin-bottom:12px"><button class="primary" id="playBtn">▶ 从头跟听</button>'+
+    '<span class="seg">'+[0.75,0.85,1.0].map(function(r){
+      return '<button data-rate="'+r+'" class="'+(ui.rate===r?"on":"")+'">'+r+'×</button>';
+    }).join("")+'</span><span class="sub">点任意一句从那句开始听</span></div>';
+  h+=sents.map(function(s,i){return '<div class="sent" data-sent="'+i+'">'+esc(s)+"</div>";}).join("");
+  h+="</div>";
+  return h;
+}
+function readHtml(){
+  var text=segText(state.day);
+  var saved=vocabSet();
+  var looked=state.lookups[state.day]||{};
+  var paras=text.split(/\n\s*\n/);
+  var body=paras.map(function(p){
+    var html="",last=0,m;
+    var re=new RegExp(WORD_RE.source,"g");
+    var flat=p.replace(/\n/g," ");
+    while((m=re.exec(flat))!==null){
+      html+=esc(flat.slice(last,m.index));
+      var w=m[0],lw=w.toLowerCase();
+      var cls="w"+(saved[lw]||saved[lookupWord(w).lemma]?" saved":"")+(looked[lw]?" looked":"");
+      html+='<span class="'+cls+'" data-word="'+esc(w)+'">'+esc(w)+"</span>";
+      last=m.index+w.length;
+    }
+    html+=esc(flat.slice(last));
+    return "<p>"+html+"</p>";
+  }).join("");
+  var lookCount=Object.keys(looked).length;
+  var h='<div class="card"><h2>③ 自读点查</h2>'+
+    '<p class="sub">自己读一遍，点不认识的词看释义。已查 '+lookCount+' 个词'+
+    (lookCount>=10?'——已经查了 10 个以上，先凭上下文猜着读完，剩下的词读完再查，效果更好。':'（建议每段查词不超过 10 个，先猜后查）')+'</p>';
+  if(lookCount>=10)h+='<div class="note">查词软上限提醒：本段已查 '+lookCount+' 个。生词太多说明这段偏难，可以把每天词数调到 800，或者先跟听两遍再读。</div>';
+  h+='<div class="reading">'+body+"</div></div>";
+  return h;
+}
+function quizHtml(){
+  var quiz=buildQuiz();
+  ui._quiz=quiz;
+  var h='<div class="card"><h2>④ 理解自测</h2>';
+  if(!quiz.length){
+    h+='<p class="sub">本段句子太短，生成不了题目，直接去复述吧。</p></div>';
+    return h;
+  }
+  h+='<p class="sub">从本段原句挖空，选出最合适的词。凭对段落的理解选，别回头翻原文。</p>';
+  h+=quiz.map(function(q,qi){
+    var chosen=ui.quizAnswers[qi];
+    return '<div class="quiz-q"><div class="q">'+(qi+1)+". "+esc(q.sent).replace("_____",'<span class="blank">_____</span>')+"</div>"+
+      '<div class="opts">'+q.opts.map(function(o){
+        var cls="";
+        if(ui.quizChecked){
+          if(o===q.answer)cls="right";
+          else if(o===chosen)cls="wrong";
+        }else if(o===chosen)cls="on";
+        return '<button data-quiz="'+qi+'" data-opt="'+esc(o)+'" class="'+cls+'">'+esc(o)+"</button>";
+      }).join("")+"</div>"+
+      (ui.quizChecked?'<p class="sub" style="margin:8px 0 0">'+esc(q.answer)+"："+esc(q.def)+"</p>":"")+
+      "</div>";
+  }).join("");
+  if(ui.quizChecked){
+    var score=quiz.filter(function(q,i){return ui.quizAnswers[i]===q.answer;}).length;
+    h+='<div class="ok">得分 '+score+' / '+quiz.length+(score===quiz.length?"，全对，这段吃透了。":score>=3?"，不错，错的词看一眼释义。":"，有点吃力，建议回跟听再听一遍。")+"</div>";
+  }else{
+    h+='<div class="row" style="margin-top:16px"><button class="primary" id="checkQuiz">交卷判分</button></div>';
+  }
+  h+="</div>";
+  return h;
+}
+function retellHtml(){
+  var draft=state.retells[state.day]||"";
+  var isLast=state.day>=segments.length-1;
+  var h='<div class="card"><h2>⑤ 英文复述 + 打卡</h2>'+
+    '<p class="sub">合上原文，用自己的英文写 3–5 句：这段讲了什么？写不出来就回跟听再听一遍。写完打卡，自动进入下一段。</p>'+
+    '<textarea id="retellText" rows="6" placeholder="Today I read about...">'+esc(draft)+"</textarea>"+
+    '<div class="row" style="margin-top:14px"><button class="primary" id="checkinBtn">'+
+    (state.completed[state.day]?(isLast?"已完成全书 ✓":"已打卡，去下一段 →"):(isLast?"打卡，完成全书 ✓":"打卡，进入下一段 →"))+
+    '</button><span class="sub" id="retellHint"></span></div></div>';
+  return h;
+}
+function vocabHtml(){
+  var h='<div class="card"><h2>生词本</h2>';
+  if(!state.vocab.length){
+    h+='<p class="sub">还没有生词。在「③ 自读点查」里点词，加入生词本后会出现在这里，正文里也会高亮。</p>';
+  }else{
+    h+='<p class="sub">共 '+state.vocab.length+' 个词。复习时先遮住释义想一想原句。</p>';
+    h+=state.vocab.slice().reverse().map(function(v){
+      var idx=state.vocab.indexOf(v);
+      return '<div class="vocab-item"><div class="grow"><span class="en">'+esc(v.word)+'</span> <span>'+esc(v.def)+"</span>"+
+        (v.ctx?'<div class="ctx">'+esc(v.ctx)+"</div>":"")+"</div>"+
+        '<button class="small" data-speak="'+esc(v.word)+'">🔊</button>'+
+        '<button class="small ghost" data-delvocab="'+idx+'">删除</button></div>';
+    }).join("");
+  }
+  h+="</div>";
+  return h;
+}
+function importHtml(){
+  var h='<div class="topbar"><div><h1>读书学英语</h1><div class="sub">导入你自己的英文书，每天一段：术语预习 → 跟听 → 自读点查 → 理解自测 → 复述打卡</div></div></div>';
+  if(ui.err)h+='<div class="err">'+esc(ui.err)+"</div>";
+  h+='<div class="card"><h2>导入一本书</h2>'+
+    '<div class="drop"><div class="big">选择 PDF 文件</div>'+
+    '<p class="sub">在平板上选你买的英文书 PDF，浏览器本地解析提取文字，文件不上传、不离开这台设备。</p>'+
+    '<button class="primary" id="pickPdf">📄 选择 PDF</button>'+
+    '<input type="file" id="pdfInput" accept="application/pdf,.pdf" class="hidden"></div>'+
+    '<div class="row" style="margin-top:16px"><button id="pickTxt">选择 .txt 文件</button>'+
+    '<input type="file" id="txtInput" accept="text/plain,.txt" class="hidden">'+
+    '<span class="sub">扫描图片版 PDF 没有文字层，解析不了，请换带文字层的版本。</span></div>'+
+    '<label class="lab" for="pasteTitle">或者粘贴文本</label>'+
+    '<input type="text" id="pasteTitle" placeholder="书名（可不填）">'+
+    '<textarea id="pasteText" rows="7" placeholder="把英文文本粘贴到这里…" style="margin-top:10px"></textarea>'+
+    '<div class="row" style="margin-top:12px"><button class="primary" id="pasteBtn">用粘贴的文本开始</button></div></div>';
+  h+='<div class="card"><h2>怎么用</h2><p class="sub" style="font-size:16px;color:var(--ink)">'+
+    '导入后按每天 800 / 1000 / 1500 词自动切分。每天走五步：先看本段理财术语，跟听朗读，自己读并点词查义，做几道本机生成的理解题，最后用英文复述并打卡。'+
+    '书的文本、生词本和进度只存在这台设备的浏览器里，刷新不会丢；换设备或清浏览器数据后需要重新导入。'+
+    '这个页面不联网也能用，存到平板桌面当 App 打开即可。</p></div>';
+  return h;
+}
+function render(){
+  stopSpeechSilent();
+  closeSheet();
+  if(!state.text){
+    $app.innerHTML=importHtml();
+    bindImport();
+    return;
+  }
+  buildSegments();
+  var h=headerHtml();
+  if(ui.err)h+='<div class="err">'+esc(ui.err)+"</div>";
+  if(ui.msg)h+='<div class="ok">'+esc(ui.msg)+"</div>";
+  h+=tabsHtml();
+  if(ui.tab==="terms")h+=termsHtml();
+  else if(ui.tab==="listen")h+=listenHtml();
+  else if(ui.tab==="read")h+=readHtml();
+  else if(ui.tab==="quiz")h+=quizHtml();
+  else if(ui.tab==="retell")h+=retellHtml();
+  else if(ui.tab==="vocab")h+=vocabHtml();
+  $app.innerHTML=h;
+  bindMain();
+}
+function stopSpeechSilent(){
+  ui.playing=false;ui.playIdx=-1;
+  if(window.speechSynthesis)speechSynthesis.cancel();
+}
+function bindImport(){
+  el("pickPdf").onclick=function(){el("pdfInput").click();};
+  el("pdfInput").onchange=function(e){if(e.target.files[0])importPdf(e.target.files[0]);};
+  el("pickTxt").onclick=function(){el("txtInput").click();};
+  el("txtInput").onchange=function(e){if(e.target.files[0])importTextFile(e.target.files[0]);};
+  el("pasteBtn").onclick=function(){
+    var text=el("pasteText").value.trim();
+    if(countWords(text)<50){ui.err="粘贴的文本太短（少于 50 词），多贴一点再开始。";render();return;}
+    adoptBook(el("pasteTitle").value.trim()||"粘贴的文本",text);
+  };
+}
+function gotoDay(d){
+  state.day=Math.max(0,Math.min(segments.length-1,d));
+  ui.tab="terms";ui.quizAnswers={};ui.quizChecked=false;ui.msg="";ui.err="";
+  segCache.day=-1;
+  saveState(true);render();window.scrollTo(0,0);
+}
+function bindMain(){
+  document.querySelectorAll("[data-tab]").forEach(function(b){
+    b.onclick=function(){ui.tab=b.getAttribute("data-tab");ui.msg="";render();};
+  });
+  document.querySelectorAll("[data-wpd]").forEach(function(b){
+    b.onclick=function(){
+      var oldSeg=segments[state.day];
+      var wordPos=oldSeg?oldSeg.wordStart:0;
+      state.wordsPerDay=parseInt(b.getAttribute("data-wpd"),10);
+      buildSegments();
+      var nd=0;
+      segments.forEach(function(s,i){if(s.wordStart<=wordPos)nd=i;});
+      state.day=nd;segCache.day=-1;ui.quizAnswers={};ui.quizChecked=false;
+      saveState();render();
+    };
+  });
+  var prev=el("prevDay"),next=el("nextDay");
+  if(prev)prev.onclick=function(){gotoDay(state.day-1);};
+  if(next)next.onclick=function(){gotoDay(state.day+1);};
+  el("replaceBook").onclick=function(){
+    if(confirmReplace()){state=freshState();ui.msg="";ui.err="";saveState(true);try{localStorage.removeItem("reading-english-state");}catch(e){}render();}
+  };
+  el("deleteBook").onclick=function(){
+    if(confirmReplace()){
+      state=freshState();ui.msg="";ui.err="";
+      saveState(true);
+      try{localStorage.removeItem("reading-english-state");}catch(e){}
+      render();
+    }
+  };
+  if(ui.tab==="listen"){
+    el("playBtn").onclick=function(){ui.playing?stopSpeech():speakFrom(0);};
+    document.querySelectorAll("[data-rate]").forEach(function(b){
+      b.onclick=function(){ui.rate=parseFloat(b.getAttribute("data-rate"));render();};
+    });
+    document.querySelectorAll("[data-sent]").forEach(function(n){
+      n.onclick=function(){speakFrom(parseInt(n.getAttribute("data-sent"),10));};
+    });
+  }
+  if(ui.tab==="read"){
+    document.querySelectorAll(".w").forEach(function(n){
+      n.onclick=function(){openWord(n.getAttribute("data-word"));};
+    });
+  }
+  if(ui.tab==="quiz"){
+    document.querySelectorAll("[data-quiz]").forEach(function(b){
+      b.onclick=function(){
+        if(ui.quizChecked)return;
+        ui.quizAnswers[b.getAttribute("data-quiz")]=b.getAttribute("data-opt");
+        render();
+      };
+    });
+    var cq=el("checkQuiz");
+    if(cq)cq.onclick=function(){
+      var quiz=ui._quiz||[];
+      if(Object.keys(ui.quizAnswers).length<quiz.length){
+        ui.err="还有题没选，选完再交卷。";render();return;
+      }
+      ui.err="";ui.quizChecked=true;
+      var score=quiz.filter(function(q,i){return ui.quizAnswers[i]===q.answer;}).length;
+      state.quizScores[state.day]=score+"/"+quiz.length;
+      saveState();render();
+    };
+  }
+  if(ui.tab==="retell"){
+    var ta=el("retellText");
+    ta.oninput=function(){state.retells[state.day]=ta.value;saveState();};
+    el("checkinBtn").onclick=function(){
+      var text=ta.value.trim();
+      if(countWords(text)<5&&!state.completed[state.day]){
+        el("retellHint").textContent="先写几句英文复述（至少 5 个词）再打卡。";
+        ta.focus();return;
+      }
+      state.retells[state.day]=ta.value;
+      state.completed[state.day]=true;
+      saveState(true);
+      if(state.day<segments.length-1){
+        gotoDay(state.day+1);
+        ui.msg="打卡成功，进入第 "+(state.day+1)+" 天。";
+        render();
+      }else{
+        ui.msg="全书读完并打卡完成，太厉害了。可以换一本书继续。";
+        render();
+      }
+    };
+  }
+  if(ui.tab==="vocab"){
+    document.querySelectorAll("[data-delvocab]").forEach(function(b){
+      b.onclick=function(){
+        state.vocab.splice(parseInt(b.getAttribute("data-delvocab"),10),1);
+        saveState();render();
+      };
+    });
+    document.querySelectorAll("[data-speak]").forEach(function(b){
+      b.onclick=function(){
+        if(!window.speechSynthesis)return;
+        var u=new SpeechSynthesisUtterance(b.getAttribute("data-speak"));
+        u.lang="en-US";u.rate=0.85;speechSynthesis.speak(u);
+      };
+    });
+  }
+}
+function confirmReplace(){
+  /* 沙箱里 confirm 不可用，用两段式确认 */
+  if(ui._confirmReplace){ui._confirmReplace=false;return true;}
+  ui._confirmReplace=true;
+  ui.err="再点一次确认：当前书的文本、进度和生词本会从这台设备清除。";
+  render();
+  setTimeout(function(){ui._confirmReplace=false;},4000);
+  return false;
+}
+/* ---------- 点词浮层 ---------- */
+function closeSheet(){$sheet.innerHTML="";}
+function openWord(raw){
+  var info=lookupWord(raw);
+  var lw=raw.toLowerCase();
+  if(!state.lookups[state.day])state.lookups[state.day]={};
+  state.lookups[state.day][lw]=1;
+  saveState();
+  var already=state.vocab.some(function(v){return v.lemma===info.lemma;});
+  var ctx=sentenceOf(lw);
+  var h='<div class="sheet"><div class="inner">'+
+    '<div class="row spread"><span class="word">'+esc(raw)+'</span>'+
+    '<div class="row"><button class="small" id="sheetSpeak">🔊 朗读</button>'+
+    '<button class="small ghost" id="sheetClose">关闭 ✕</button></div></div>';
+  if(info.found){
+    h+='<div class="def">'+esc(info.def)+(info.lemma!==lw?' <span class="sub">（原形 '+esc(info.lemma)+'）</span>':"")+"</div>";
+  }else{
+    h+='<div class="def sub">词典里没查到这个词。结合上下文猜一猜，把你的理解填下来存进生词本：</div>'+
+      '<div class="row"><input type="text" id="customDef" placeholder="填中文释义，如：现金流" style="flex:1;min-width:180px"></div>';
+  }
+  if(ctx)h+='<div class="ctx">'+esc(ctx)+"</div>";
+  h+='<div class="row">'+
+    (already?'<span class="stat">已在生词本 ✓</span>':'<button class="primary" id="sheetSave">加入生词本</button>')+
+    '<span class="sub">本段已查 '+Object.keys(state.lookups[state.day]).length+' 个词</span></div>';
+  h+="</div></div>";
+  $sheet.innerHTML=h;
+  el("sheetClose").onclick=function(){closeSheet();render();};
+  el("sheetSpeak").onclick=function(){
+    if(!window.speechSynthesis)return;
+    var u=new SpeechSynthesisUtterance(raw);u.lang="en-US";u.rate=0.85;speechSynthesis.speak(u);
+  };
+  var saveBtn=el("sheetSave");
+  if(saveBtn)saveBtn.onclick=function(){
+    var def=info.def;
+    if(!info.found){
+      def=(el("customDef").value||"").trim();
+      if(!def){el("customDef").focus();el("customDef").placeholder="先填中文释义再保存";return;}
+    }
+    state.vocab.push({word:raw,lemma:info.lemma,def:def,ctx:ctx,day:state.day});
+    saveState(true);closeSheet();render();
+  };
+}
+/* ---------- 启动 ---------- */
+loadState().then(function(saved){
+  if(saved&&saved.text){
+    state=Object.assign(freshState(),saved);
+    buildSegments();
+  }
+  render();
+}).catch(function(){render();});
+</script>
+</body>
+</html>

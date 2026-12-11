@@ -101,6 +101,24 @@ summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weig
 .seg button{border:none;border-radius:0;min-height:44px}
 .seg button.on{background:var(--green);color:#fff}
 label.lab{display:block;font-weight:600;margin:14px 0 7px}
+.stage{margin:18px 0 6px}
+.stage h3{font-size:18px;margin:0 0 2px;color:var(--green-ink)}
+.chap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:9px 0;background:var(--bg)}
+.chap.cur{border-color:var(--green);background:var(--green-soft)}
+.chap .t{font-family:var(--serif);font-weight:700;font-size:18px}
+.chap .meta{color:var(--muted);font-size:14.5px}
+.chap .bar{flex:1 1 120px;height:8px;background:var(--line);border-radius:99px;overflow:hidden;min-width:90px}
+.chap .bar>i{display:block;height:100%;background:var(--green)}
+.expr{background:var(--amber-soft);border-bottom:2px solid var(--amber);border-radius:4px;padding:1px 2px;cursor:pointer}
+.w.focusw{background:var(--green-soft);box-shadow:inset 0 -2px 0 var(--green)}
+.focus-item{border-bottom:1px solid var(--line);padding:12px 2px}
+.focus-item:last-child{border-bottom:none}
+.focus-item .en{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--green-ink)}
+.focus-item .ctx{color:var(--muted);font-family:var(--serif);font-size:15.5px;margin-top:3px}
+.kind{display:inline-block;font-size:12.5px;border-radius:99px;padding:1px 9px;margin-left:8px;vertical-align:2px;font-weight:600;background:var(--green-soft);color:var(--green-ink)}
+.kind.exprk{background:var(--amber-soft);color:var(--amber)}
+.guide p{margin:7px 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;color:var(--muted);margin:8px 0}
 @media (max-width:640px){
   .wrap{padding:14px 12px 90px}
   .card{padding:17px 15px;border-radius:15px}
@@ -152,6 +170,100 @@ var TERMS=[
 ["leverage","杠杆","借别人的钱放大收益（也放大亏损），如贷款买房。"],
 ["entrepreneur","企业家 / 创业者","自己建系统、承担风险赚钱的人，而不是只卖时间。"]
 ];
+/* ============ 重点表达模式（原创讲解，正文出现时标记） ============ */
+var EXPRESSIONS=[
+["mind your own business","管好自己的事业/资产","这里不是“别多管闲事”，而是提醒：除了给雇主打工，还要经营属于自己的资产。"],
+["pay yourself first","先付给自己","发工资后先留出储蓄/投资的钱，再用剩下的支付开销，而不是反过来。"],
+["cash flow","现金流","钱流入流出的方向和节奏。看一件事是资产还是负债，先看它让现金往哪流。"],
+["rat race","老鼠赛跑","收入涨、支出也涨，永远为账单奔忙却攒不下资产的循环。"],
+["work for money","为钱工作","靠出卖时间换工资。反义的思路是让钱和资产为你工作。"],
+["make money","赚钱","最通用的“赚钱”说法；make 在这里是“挣得”，不是“制造”。"],
+["get rich","变得富有","get + 形容词表示“变得……”，如 get tired、get better。"],
+["take risks","承担风险","risk 前常用 take；take a risk 是冒一次险。"],
+["financial literacy","财务素养","读懂财务报表、分辨资产负债的能力，literacy 本义是读写能力。"],
+["passive income","被动收入","不靠持续出卖时间也能流入的钱，如租金、股息、版税。"],
+["income statement","损益表","记录一段时间内收入与支出，看钱从哪来、到哪去。"],
+["balance sheet","资产负债表","某一时刻的家底快照：一边资产，一边负债。"],
+["financial statement","财务报表","损益表和资产负债表的统称，是财务素养的核心工具。"],
+["real estate","房地产","固定搭配，estate 单独用多指遗产/庄园，合起来才是房地产。"],
+["make ends meet","收支相抵、勉强糊口","ends 指收入与支出两头，meet 是“对上”。"],
+["live below your means","量入为出","means 在这里是“收入/财力”，below your means 就是花得比挣得少。"],
+["pay off","还清（债务）；得到回报","pay off the loan 还清贷款；effort pays off 努力有回报。"],
+["in debt","负债中","be in debt 是欠着债；get out of debt 是摆脱债务。"],
+["out of debt","无债一身轻","与 in debt 相对，out of 表示脱离某种状态。"],
+["take advantage of","利用（机会）","中性偏褒义的“抓住利用”，take advantage of an opportunity。"],
+["in the long run","从长远看","讨论长期结果时的高频短语，run 在这里指一段时间。"],
+["as a result","结果、因此","因果连接词，后面接结果句。"],
+["on the other hand","另一方面","对比两种看法时用，常与 on one hand 配对。"],
+["in other words","换句话说","把抽象概念换成大白话时用，阅读里是理解的路标。"],
+["for example","例如","举例路标，后面的例子往往就是概念的注脚。"],
+["in fact","事实上","强调或纠正前面的说法，语气比 actually 更正式。"],
+["at least","至少","表示下限；也常用来安慰：at least you tried。"],
+["instead of","代替、而不是","后接名词或动名词：instead of spending, save。"],
+["rather than","而不是","与 instead of 相近，后接动词原形更常见。"],
+["depend on","取决于、依靠","depend on the situation 取决于情况；depend on sb 依靠某人。"],
+["lead to","导致、通向","lead to success 通向成功；也指道路通往某地。"],
+["result in","导致（结果）","result in + 结果；result from 则是“源于（原因）”，别混。"],
+["be afraid of","害怕……","be afraid of losing money 怕亏钱；后接名词或动名词。"],
+["be willing to","愿意做……","willing 强调心甘情愿，be willing to take risks。"],
+["learn from","从……中学习","learn from mistakes 从错误中学习，from 指出来源。"],
+["focus on","专注于","focus on assets 专注于资产栏，后接名词/动名词。"],
+["keep track of","记录、跟踪","keep track of expenses 记账跟踪支出。"],
+["set aside","留出、拨出","set aside money for investing 专门留一笔钱投资。"],
+["build up","积累、逐步建立","build up assets 一点点把资产攒起来。"],
+["give up","放弃","give up on sb/sth 是对……死心；单独 give up 是放弃努力。"],
+["figure out","弄明白、想出办法","figure out how it works 搞懂它怎么运作。"],
+["come up with","想出（主意/办法）","come up with an idea，口语里非常高频。"],
+["look for","寻找","look for opportunities 寻找机会；look at 是看，look after 是照顾。"],
+["end up","最终落得、结果是","end up broke 最后落得身无分文，后接形容词/动名词。"],
+["as soon as","一……就……","as soon as you get paid 一拿到工资就……。"],
+["so that","以便、为了","引导目的：save so that you can invest。"],
+["even if","即使","even if it is risky 即使有风险，让步语气。"],
+["no matter","无论","no matter how much 无论多少，后接疑问词。"]
+];
+/* ============ 每章导读（原创中文；键为章号，0=Introduction） ============ */
+var CHAPTER_GUIDES={
+0:{learn:"全书的出发点：两种金钱观念的对照，以及作者为什么把“财务教育”看得比学历更关键。",
+ pre:"读之前想一想：你家里谈钱的方式，更像“找份好工作”还是“建资产”？",
+ post:"读完要能回答：作者说学校没教的那件事是什么？两种观念最大的分歧在哪？",
+ fin:"财务要点：先建立视角——收入高不等于有钱，关键看钱最后流向资产还是负债。"},
+1:{learn:"第一课的故事：两个男孩打工、想办法赚钱的经历，引出“为钱工作”和“让钱为你工作”的区别。",
+ pre:"读之前想一想：如果工资突然翻倍，你的生活会先变什么？",
+ post:"读完要能回答：恐惧和贪婪怎样把人困在原地？“为钱工作”与“让钱工作”差在哪一步？",
+ fin:"财务要点：情绪驱动消费是现金流漏斗；先分清自己在为工资奔忙，还是在积累能生钱的东西。"},
+2:{learn:"第二课：财务素养。资产与负债的定义、损益表与资产负债表怎样互相影响。",
+ pre:"读之前想一想：你住的房子、开的车，在你的账上是资产还是负债？判断标准是什么？",
+ post:"读完要能回答：作者给资产/负债下的定义是什么？为什么高收入的人也可能越来越穷？",
+ fin:"财务要点：用现金流方向判断资产负债，这是全书最实用的工具，先在自己的账上试一遍。"},
+3:{learn:"第三课：管好自己的事业。分清职业（profession）和事业（business），把收入的一部分变成资产。",
+ pre:"读之前想一想：你的工作收入里，有多少最终变成了属于你的资产？",
+ post:"读完要能回答：职业和事业的区别是什么？“先买资产、再买奢侈品”的顺序为什么重要？",
+ fin:"财务要点：资产栏的积累靠纪律和顺序，不靠收入暴涨；小额、持续、先付给自己。"},
+4:{learn:"第四课：税务简史与公司的力量。讲规则怎样影响不同收入来源的人。",
+ pre:"读之前想一想：工资、经营收入、投资收入，在税负上可能有什么不同？",
+ post:"读完要能回答：作者为什么说懂规则的人占便宜？公司结构在他的框架里起什么作用？",
+ fin:"财务要点：本章讲的是美国税制与公司法背景，中国的税制和公司规则完全不同，理解思路即可，切勿照搬操作。"},
+5:{learn:"第五课：富人“发明”钱。机会识别、信息差与行动力，怎样把知识变成交易。",
+ pre:"读之前想一想：你身边有没有“别人看不见、你看得见”的机会？差的是信息还是胆量？",
+ post:"读完要能回答：作者说的“发明钱”指什么？财务智商由哪几部分组成？",
+ fin:"财务要点：本章涉及杠杆买房等美国市场玩法，风险和规则与中国差异很大，只学“识别机会”的思维，不照搬杠杆操作。"},
+6:{learn:"第六课：为学习而工作。技能组合、销售与沟通能力，为什么作者建议先学本事再追工资。",
+ pre:"读之前想一想：你现在的工作，除了工资，还在给你积累什么可带走的技能？",
+ post:"读完要能回答：作者为什么把销售和营销看得那么重？“专业化”在他看来有什么代价？",
+ fin:"财务要点：人力资本也是资产；选工作时把“能学到什么、能带走什么”计入回报。"},
+7:{learn:"第七章：克服障碍。恐惧、愤世嫉俗、懒惰、坏习惯与傲慢，五种挡住行动的心理状态。",
+ pre:"读之前想一想：这五种状态里，哪一种最常出现在你身上？",
+ post:"读完要能回答：每种障碍的表现是什么？作者给的破解办法分别是什么？",
+ fin:"财务要点：亏损恐惧人人都有；差别在于是被恐惧停住，还是用小步试错和复盘穿过它。"},
+8:{learn:"第八章：开始行动。作者给的一串可执行步骤：找理由、做选择、交朋友、学新模式、先付给自己等。",
+ pre:"读之前想一想：如果只从今天改一个小习惯，你会改哪个？",
+ post:"读完要能回答：作者列的步骤里，哪三条对你现在最可执行？为什么？",
+ fin:"财务要点：把“先付给自己”落成自动动作（先转一笔到储蓄/投资账户），比靠意志力可靠。"},
+9:{learn:"第九章：还想要更多。行动清单式收尾，鼓励读者从小处开始、持续学习。",
+ pre:"读之前想一想：读完全书，你最想验证的一个想法是什么？",
+ post:"读完要能回答：你打算用多小的金额、多长的时间，验证书里的一个观点？",
+ fin:"财务要点：书的案例多来自美国市场与作者个人经历；在中国落地时，先小额验证、算清现金流，再放大。"}
+};
 /* ============ 内嵌精简英汉词典（常用词 + 理财词） ============ */
 var DICT_RAW=
 "the=这；那（定冠词）;a=一个;an=一个;and=和；并且;or=或;but=但是;if=如果;then=然后；那么;than=比;that=那；那个;which=哪一个;who=谁;whom=谁（宾格）;what=什么;when=什么时候;where=哪里;why=为什么;how=怎样;all=全部;any=任何;some=一些;no=没有；不;not=不;only=仅仅;own=自己的;same=相同的;so=所以；如此;too=也；太;very=非常;can=能;will=将要;just=只是；刚刚;should=应该;now=现在;here=这里;there=那里;each=每个;other=其他的;more=更多;most=最；大多数;less=更少;much=许多;many=许多;few=很少;little=一点点;first=第一;second=第二;third=第三;one=一;two=二;three=三;four=四;five=五;six=六;seven=七;eight=八;nine=九;ten=十;hundred=百;thousand=千;million=百万;billion=十亿;half=一半;once=一次；曾经;twice=两次;again=再一次;always=总是;never=从不;often=经常;sometimes=有时;usually=通常;already=已经;still=仍然;even=甚至;also=也;however=然而;because=因为;about=关于；大约;above=在…之上;across=穿过;after=在…之后;against=反对；靠着;along=沿着;among=在…之中;around=周围;at=在;before=在…之前;behind=在…后面;below=在…下面;between=在…之间;beyond=超出;by=通过；被;during=在…期间;for=为了；给;from=从;in=在…里;into=进入;like=像；喜欢;near=靠近;of=…的;off=离开；关掉;on=在…上;onto=到…上;out=出去;over=在…上方；结束;through=穿过;to=到；向;toward=朝向;under=在…下面;until=直到;upon=在…上;with=和…一起；用;within=在…之内;without=没有;"+
@@ -743,44 +855,117 @@ function loadState(){
 
 /* ---------- 状态 ---------- */
 function freshState(){
-  return {title:"",text:"",wordsPerDay:1000,day:0,completed:{},vocab:[],retells:{},lookups:{},quizScores:{}};
+  return {title:"",text:"",wordsPerDay:1000,day:0,completed:{},vocab:[],retells:{},lookups:{},quizScores:{},
+    skipFront:true,showExpr:true,showFocus:true};
 }
 var state=freshState();
-var ui={tab:"terms",rate:0.85,playing:false,playIdx:-1,quizAnswers:{},quizChecked:false,msg:"",err:""};
-var segments=[]; /* [{start,end,words}] 字符偏移 */
+var ui={tab:"path",rate:0.85,playing:false,playIdx:-1,quizAnswers:{},quizChecked:false,msg:"",err:""};
+var segments=[]; /* [{start,end,words,chapter,review?}] 字符偏移；复习日 words=0 */
+var chapters=[]; /* [{num,label,start,end,words}] */
 var segCache={day:-1,sentences:[],text:""};
 
 var WORD_RE=/[A-Za-z]+(?:['’][A-Za-z]+)?|\d+(?:[.,]\d+)?/g;
 function countWords(text){var m=text.match(WORD_RE);return m?m.length:0;}
+var NUM_WORDS={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12};
+function parseChapters(text){
+  /* 识别独立成行的 Introduction / Chapter N 标题；目录里同名条目取靠后的正文位置 */
+  var found={},order=[];
+  var re=/^[ \t]*(Introduction|Chapter[ \t]+(\d+|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve))\b[^\n]{0,80}$/gim,m;
+  while((m=re.exec(text))!==null){
+    var isIntro=/^introduction$/i.test(m[1].trim());
+    var num=isIntro?0:(/^\d+$/.test(m[2])?parseInt(m[2],10):NUM_WORDS[m[2].toLowerCase()]);
+    if(num==null)continue;
+    var label=m[0].trim().replace(/\s+/g," ");
+    if(label.length>64)label=label.slice(0,64);
+    if(!(num in found))order.push(num);
+    found[num]={num:num,label:isIntro?"Introduction":label,start:m.index};
+  }
+  var list=order.map(function(n){return found[n];}).sort(function(a,b){return a.start-b.start;});
+  /* 只保留从 Introduction/Chapter 1 起连续递增的序列，避免误识别 */
+  var seq=[];
+  for(var i=0;i<list.length;i++){
+    if(!seq.length){if(list[i].num<=1)seq.push(list[i]);}
+    else if(list[i].num===seq[seq.length-1].num+1)seq.push(list[i]);
+  }
+  if(seq.length<2)return [];
+  seq.forEach(function(c,i){
+    c.end=(i+1<seq.length)?seq[i+1].start:text.length;
+    c.words=countWords(text.slice(c.start,c.end));
+  });
+  return seq;
+}
 function buildSegments(){
-  segments=[];
+  segments=[];chapters=[];
   if(!state.text)return;
+  chapters=parseChapters(state.text);
   var per=state.wordsPerDay;
-  var re=new RegExp(WORD_RE.source,"g"),m,count=0,segStart=0,lastEnd=0;
+  var re=new RegExp(WORD_RE.source,"g"),m;
   var tokens=[];
   while((m=re.exec(state.text))!==null)tokens.push({s:m.index,e:m.index+m[0].length});
-  var i=0;
-  while(i<tokens.length){
-    var startTok=i;
-    var endTok=Math.min(tokens.length,startTok+per);
-    /* 向后吸附到句末（最多多走 90 词），让每天读完一个完整意思 */
-    if(endTok<tokens.length){
-      var limit=Math.min(tokens.length,endTok+90);
-      for(var j=endTok;j<limit;j++){
-        var between=state.text.slice(tokens[j-1].e,tokens[j].s);
-        if(/[.!?]["”']?\s*$/.test(between)||/\n\s*\n/.test(between)){endTok=j;break;}
-      }
-    }
-    var startChar=startTok===0?0:tokens[startTok].s;
-    var endChar=endTok<tokens.length?tokens[endTok].s:state.text.length;
-    segments.push({start:startChar,end:endChar,words:endTok-startTok,wordStart:startTok});
-    i=endTok;
+  function tokIndexAt(charPos){
+    var lo=0,hi=tokens.length;
+    while(lo<hi){var mid=(lo+hi)>>1;if(tokens[mid].s<charPos)lo=mid+1;else hi=mid;}
+    return lo;
   }
+  var units=[]; /* {chapter:索引或-1, fromTok, toTok} */
+  if(chapters.length){
+    var frontEnd=tokIndexAt(chapters[0].start);
+    if(frontEnd>0&&!state.skipFront)units.push({chapter:-1,fromTok:0,toTok:frontEnd});
+    chapters.forEach(function(c,ci){
+      units.push({chapter:ci,fromTok:tokIndexAt(c.start),toTok:tokIndexAt(c.end)});
+    });
+  }else{
+    units.push({chapter:-1,fromTok:0,toTok:tokens.length});
+  }
+  var study=[];
+  units.forEach(function(u){
+    /* 按章均分天数：避免章尾剩一小截单独成天，每天约 per 的 0.85–1.25 倍 */
+    var unitWords=u.toTok-u.fromTok;
+    var nDays=Math.max(1,Math.round(unitWords/per));
+    var chunk=Math.ceil(unitWords/nDays);
+    var i=u.fromTok;
+    while(i<u.toTok){
+      var endTok=Math.min(u.toTok,i+chunk);
+      /* 向后吸附到句末/段落末（最多多走 90 词），不跨章 */
+      if(endTok<u.toTok){
+        var limit=Math.min(u.toTok,endTok+90);
+        for(var j=endTok;j<limit;j++){
+          var between=state.text.slice(tokens[j-1].e,tokens[j].s);
+          if(/[.!?]["”']?\s*$/.test(between)||/\n\s*\n/.test(between)){endTok=j;break;}
+        }
+      }
+      if(u.toTok-endTok>0&&u.toTok-endTok<chunk*0.35)endTok=u.toTok;
+      var startChar=i===0?0:tokens[i].s;
+      var endChar=endTok<tokens.length?tokens[endTok].s:state.text.length;
+      if(u.chapter>=0&&i===u.fromTok)startChar=chapters[u.chapter].start;
+      study.push({start:startChar,end:endChar,words:endTok-i,wordStart:i,chapter:u.chapter});
+      i=endTok;
+    }
+  });
+  /* 每 6 个学习日插入 1 个复习日 */
+  study.forEach(function(seg,i){
+    segments.push(seg);
+    if((i+1)%6===0&&i<study.length-1)
+      segments.push({review:true,start:seg.end,end:seg.end,words:0,wordStart:seg.wordStart+seg.words,chapter:seg.chapter,reviewOf:i});
+  });
   if(state.day>=segments.length)state.day=Math.max(0,segments.length-1);
   segCache.day=-1;
 }
+function studyDayCount(){return segments.filter(function(s){return !s.review;}).length;}
+function reviewDayCount(){return segments.filter(function(s){return s.review;}).length;}
+function curSeg(){return segments[state.day]||null;}
+function chapterOfSeg(seg){
+  if(!seg||seg.chapter==null||seg.chapter<0)return null;
+  return chapters[seg.chapter]||null;
+}
+function guideFor(seg){
+  var c=chapterOfSeg(seg);
+  if(!c)return null;
+  if(chapters.length>=9&&CHAPTER_GUIDES[c.num])return CHAPTER_GUIDES[c.num];
+  return null;
+}
 function segText(day){
-  var seg=segments[day];if(!seg)return "";
+  var seg=segments[day];if(!seg||seg.review)return "";
   return state.text.slice(seg.start,seg.end).trim();
 }
 function splitSentences(text){
@@ -842,6 +1027,88 @@ function sentenceOf(wordLower){
   return "";
 }
 
+/* ---------- 每日重点词归纳 ---------- */
+var FOCUS_STOP={the:1,and:1,that:1,with:1,from:1,this:1,have:1,has:1,had:1,were:1,was:1,are:1,will:1,would:1,could:1,should:1,there:1,their:1,they:1,them:1,then:1,than:1,what:1,when:1,where:1,which:1,while:1,about:1,into:1,onto:1,over:1,under:1,after:1,before:1,because:1,through:1,between:1,being:1,been:1,also:1,just:1,like:1,more:1,most:1,much:1,many:1,some:1,such:1,only:1,very:1,even:1,still:1,already:1,always:1,never:1,often:1,sometimes:1,other:1,others:1,another:1,every:1,each:1,both:1,one:1,two:1,first:1,second:1,people:1,person:1,thing:1,things:1,way:1,ways:1,time:1,times:1,day:1,days:1,year:1,years:1,life:1,world:1,said:1,says:1,say:1,told:1,know:1,knew:1,think:1,thought:1,make:1,made:1,take:1,took:1,come:1,came:1,going:1,want:1,wanted:1,look:1,looked:1,feel:1,felt:1,keep:1,kept:1,let:1,get:1,got:1,getting:1,work:1,worked:1,working:1,rich:1,poor:1,dad:1,father:1,mother:1,man:1,woman:1,men:1,women:1,boy:1,girl:1,kid:1,kids:1,child:1,children:1,school:1,home:1,house:1,good:1,great:1,new:1,old:1,big:1,small:1,long:1,high:1,real:1,true:1,able:1,well:1,back:1,down:1,out:1,off:1,own:1,same:1,different:1,important:1};
+function segSentences(day){
+  return splitSentences(segText(day));
+}
+function sentenceIn(day,needle){
+  var sents=segSentences(day);
+  var re=new RegExp("\\b"+needle.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i");
+  for(var i=0;i<sents.length;i++)if(re.test(sents[i]))return sents[i];
+  return "";
+}
+function computeFocus(day){
+  var seg=segments[day];
+  if(!seg||seg.review)return [];
+  var text=segText(day),lower=text.toLowerCase();
+  var out=[],seen={};
+  function push(word,lemma,def,kind,count){
+    if(seen[lemma])return;seen[lemma]=1;
+    out.push({word:word,lemma:lemma,def:def,kind:kind,count:count||0,ctx:sentenceIn(day,word)});
+  }
+  /* 1) 本段理财术语 ≤5，按出现次数 */
+  var termHits=[];
+  TERMS.forEach(function(t){
+    var re=new RegExp("\\b"+t[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"s?\\b","gi");
+    var n=(lower.match(re)||[]).length;
+    if(n)termHits.push({t:t,n:n});
+  });
+  termHits.sort(function(a,b){return b.n-a.n;});
+  termHits.slice(0,5).forEach(function(h){push(h.t[0],h.t[0],h.t[1]+" — "+h.t[2],"理财术语",h.n);});
+  /* 2) 本段重复出现的内容词 ≤5 */
+  var counts={},forms={};
+  (lower.match(/[a-z]+(?:'[a-z]+)?/g)||[]).forEach(function(w){
+    if(w.length<4||FOCUS_STOP[w])return;
+    var lemma=lookupWord(w).lemma;
+    if(FOCUS_STOP[lemma]||lemma.length<4)return;
+    counts[lemma]=(counts[lemma]||0)+1;
+    if(!forms[lemma])forms[lemma]=w;
+  });
+  Object.keys(counts).filter(function(k){return counts[k]>=2&&!seen[k];})
+    .sort(function(a,b){return counts[b]-counts[a]||b.length-a.length;})
+    .slice(0,5).forEach(function(k){
+      var info=lookupWord(forms[k]);
+      push(forms[k],k,info.found?info.def:"（词典未收录，读时结合上下文猜，点词可自填释义）","高频词",counts[k]);
+    });
+  /* 3) 用户查过 / 已收藏且在本段出现的词 */
+  var looked=state.lookups[day]||{};
+  Object.keys(looked).forEach(function(w){
+    var info=lookupWord(w);
+    var saved=state.vocab.filter(function(v){return v.lemma===info.lemma;})[0];
+    push(w,info.lemma,saved?saved.def:(info.found?info.def:"（自填释义后存入生词本）"),"我查过",0);
+  });
+  state.vocab.forEach(function(v){
+    if(new RegExp("\\b"+v.lemma.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(text))
+      push(v.word,v.lemma,v.def,"已收藏",0);
+  });
+  return out;
+}
+function reviewFocus(day){
+  /* 复习日：汇总此前至多 6 个学习日的重点词（去重） */
+  var out=[],seen={},studySeen=0;
+  for(var d=day-1;d>=0&&studySeen<6;d--){
+    if(segments[d].review)continue;
+    studySeen++;
+    computeFocus(d).forEach(function(f){
+      if(seen[f.lemma])return;seen[f.lemma]=1;
+      f.fromDay=d;out.push(f);
+    });
+  }
+  return out;
+}
+function expressionsIn(day){
+  var text=segText(day);
+  if(!text)return [];
+  var hits=[];
+  EXPRESSIONS.forEach(function(e,i){
+    var pat=e[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"[\\s\\-]+").replace(/'/g,"['’]");
+    var n=(text.match(new RegExp("\\b"+pat+"\\b","gi"))||[]).length;
+    if(n)hits.push({idx:i,phrase:e[0],zh:e[1],note:e[2],count:n});
+  });
+  return hits;
+}
+
 /* ---------- 导入 ---------- */
 function showProgress(pct,msg){
   $overlay.innerHTML='<div class="overlay"><div class="box"><h2>正在导入</h2>'+
@@ -854,7 +1121,9 @@ function adoptBook(title,text){
   state.title=title||"未命名";
   state.text=text;
   buildSegments();
-  ui.tab="terms";ui.msg="导入成功：《"+state.title+"》共 "+countWords(text).toLocaleString()+" 词，按每天 "+state.wordsPerDay+" 词约 "+segments.length+" 天读完。";
+  ui.tab="path";ui.msg="导入成功：《"+state.title+"》共 "+countWords(text).toLocaleString()+" 词"+
+    (chapters.length?"，识别出 "+chapters.length+" 章":"")+
+    "。按每天 "+state.wordsPerDay+" 词共 "+studyDayCount()+" 个学习日 + "+reviewDayCount()+" 个复习日，日历总长约 "+segments.length+" 天。";
   ui.err="";
   saveState(true);render();
   window.scrollTo(0,0);
@@ -950,7 +1219,8 @@ function buildQuiz(){
 
 /* ---------- 渲染 ---------- */
 function tabsHtml(){
-  var tabs=[["terms","① 术语预习"],["listen","② 跟听"],["read","③ 自读点查"],["quiz","④ 理解自测"],["retell","⑤ 复述打卡"],["vocab","生词本 ("+state.vocab.length+")"]];
+  var seg=curSeg();
+  var tabs=[["path","学习路径"],["terms",seg&&seg.review?"① 复习汇总":"① 预习·重点词"],["listen","② 跟听"],["read","③ 自读点查"],["quiz","④ 理解自测"],["retell","⑤ 复述打卡"],["vocab","生词本 ("+state.vocab.length+")"]];
   return '<div class="tabs">'+tabs.map(function(t){
     return '<button data-tab="'+t[0]+'" class="'+(ui.tab===t[0]?"on":"")+'">'+t[1]+'</button>';
   }).join("")+"</div>";
@@ -963,9 +1233,12 @@ function headerHtml(){
     '<div class="sub">读书学英语 · 每天一段，五步走完</div></div>'+
     '<div class="row"><button class="small" id="prevDay" '+(state.day<=0?"disabled":"")+'>← 前一天</button>'+
     '<button class="small" id="nextDay" '+(state.day>=segments.length-1?"disabled":"")+'>后一天 →</button></div></div>';
-  h+='<div class="stats"><span class="stat">第 '+(state.day+1)+' / '+segments.length+' 天</span>'+
-     '<span class="stat plain">本段 '+(segments[state.day]?segments[state.day].words:0)+' 词</span>'+
+  var seg=curSeg(),chap=chapterOfSeg(seg);
+  h+='<div class="stats"><span class="stat">第 '+(state.day+1)+' / '+segments.length+' 天'+(seg&&seg.review?"（复习日）":"")+'</span>'+
+     (chap?'<span class="stat plain">'+esc(chap.label)+'</span>':"")+
+     (seg&&seg.review?'<span class="stat plain">复习此前 6 个学习日</span>':'<span class="stat plain">本段 '+(seg?seg.words:0)+' 词</span>')+
      '<span class="stat plain">全书 '+total.toLocaleString()+' 词</span>'+
+     '<span class="stat plain">'+studyDayCount()+' 学习日 + '+reviewDayCount()+' 复习日</span>'+
      '<span class="stat plain">已打卡 '+doneCount+' 天</span>'+
      (state.completed[state.day]?'<span class="stat">今天已完成 ✓</span>':"")+"</div>";
   h+='<div class="progress"><i style="width:'+pct+'%"></i></div>';
@@ -977,25 +1250,130 @@ function headerHtml(){
      '<button class="small ghost" id="deleteBook">删除本书</button></div></div>';
   return h;
 }
-function termsHtml(){
-  var text=segText(state.day).toLowerCase();
-  var hits=TERMS.filter(function(t){return text.indexOf(t[0])>=0;});
-  var h='<div class="card"><h2>① 术语预习</h2>';
-  if(hits.length){
-    h+='<p class="sub">本段出现的理财术语，先混个脸熟，读的时候就不卡了：</p>';
-    h+=hits.map(function(t){
-      return '<div class="term hit"><span class="en">'+esc(t[0])+'</span><span class="zh">'+esc(t[1])+'</span><span class="tag">本段出现</span><div class="desc">'+esc(t[2])+'</div></div>';
-    }).join("");
+var STAGES=[
+ {title:"阶段一 · 故事与财务素养",desc:"Introduction + 第 1–2 章：先看懂两种金钱观念，再学会分辨资产与负债。",nums:[0,1,2]},
+ {title:"阶段二 · 资产、税务、投资与为学习工作",desc:"第 3–6 章：经营自己的资产栏，理解规则与机会，把工作当成学技能的地方。",nums:[3,4,5,6]},
+ {title:"阶段三 · 克服障碍与行动",desc:"第 7–9 章：处理恐惧与习惯，把观点落成小步行动。",nums:[7,8,9]}
+];
+function chapterSegIdx(ci){
+  var idx=[];
+  segments.forEach(function(s,i){if(!s.review&&s.chapter===ci)idx.push(i);});
+  return idx;
+}
+function chapterRowHtml(c,ci){
+  var idx=chapterSegIdx(ci);
+  var done=idx.filter(function(i){return state.completed[i];}).length;
+  var pct=idx.length?Math.round(done/idx.length*100):0;
+  var target=idx.filter(function(i){return !state.completed[i];})[0];
+  if(target==null)target=idx[0];
+  var isCur=curSeg()&&curSeg().chapter===ci;
+  return '<div class="chap'+(isCur?" cur":"")+'"><div class="grow"><span class="t">'+esc(c.label)+'</span>'+
+    '<div class="meta">'+c.words.toLocaleString()+' 词 · 约 '+idx.length+' 天 · 已完成 '+done+' / '+idx.length+' 天</div></div>'+
+    '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+    (target!=null?'<button class="small" data-goto="'+target+'">'+(done>=idx.length&&idx.length?"重读":"去读")+'</button>':"")+"</div>";
+}
+function pathHtml(){
+  var h='<div class="card"><h2>学习路径地图</h2>'+
+    '<p class="sub">每天 '+state.wordsPerDay+' 词，切分不跨章、尽量在句末/段落末断开；每 6 个学习日插入 1 个复习日。'+
+    '全程 '+studyDayCount()+' 个学习日 + '+reviewDayCount()+' 个复习日，日历总长约 '+segments.length+' 天。</p>';
+  if(chapters.length){
+    var frontWords=countWords(state.text.slice(0,chapters[0].start));
+    h+='<div class="row" style="margin:10px 0"><span class="sub">前置页（封面/目录/致谢等约 '+frontWords.toLocaleString()+' 词）</span>'+
+       '<button class="small'+(state.skipFront?" on":"")+'" id="toggleFront">'+(state.skipFront?"已跳过，点此改为包含":"已包含，点此跳过")+'</button></div>';
+    var grouped={};
+    STAGES.forEach(function(st){
+      var rows=chapters.map(function(c,ci){return {c:c,ci:ci};}).filter(function(x){return st.nums.indexOf(x.c.num)>=0;});
+      if(!rows.length)return;
+      rows.forEach(function(x){grouped[x.ci]=1;});
+      h+='<div class="stage"><h3>'+esc(st.title)+'</h3><div class="sub">'+esc(st.desc)+"</div></div>"+
+         rows.map(function(x){return chapterRowHtml(x.c,x.ci);}).join("");
+    });
+    var rest=chapters.map(function(c,ci){return {c:c,ci:ci};}).filter(function(x){return !grouped[x.ci];});
+    if(rest.length){
+      h+='<div class="stage"><h3>其他章节</h3></div>'+rest.map(function(x){return chapterRowHtml(x.c,x.ci);}).join("");
+    }
   }else{
-    h+='<p class="sub">本段没有出现术语表里的词，直接进入跟听就行。</p>';
+    h+='<p class="sub">这份文本里没识别出章节标题（Introduction / Chapter N 独立成行），已按整本顺序切分。</p>';
   }
-  h+='<details><summary>全部 '+TERMS.length+' 个理财核心术语</summary>'+
-     TERMS.map(function(t){
-       return '<div class="term"><span class="en">'+esc(t[0])+'</span><span class="zh">'+esc(t[1])+'</span><div class="desc">'+esc(t[2])+'</div></div>';
-     }).join("")+"</details></div>";
+  h+='<div class="legend"><span><span class="expr">重点表达</span> 琥珀底色下划线，点开看讲解</span>'+
+     '<span><span class="w focusw">重点词</span> 绿色底纹</span>'+
+     '<span><span class="w saved">生词</span> 黄色底纹</span></div>'+
+     '<div class="row"><button class="small'+(state.showExpr?" on":"")+'" id="toggleExpr">表达标记 '+(state.showExpr?"开":"关")+'</button>'+
+     '<button class="small'+(state.showFocus?" on":"")+'" id="toggleFocus">重点词标记 '+(state.showFocus?"开":"关")+'</button></div>';
+  h+="</div>";
   return h;
 }
+function guideHtml(){
+  var seg=curSeg(),chap=chapterOfSeg(seg),g=guideFor(seg);
+  if(!chap)return "";
+  var h='<div class="card guide"><h2>本章导读 · '+esc(chap.label)+'</h2>';
+  if(g){
+    h+='<p><b>本章学什么：</b>'+esc(g.learn)+'</p>'+
+       '<p><b>读前问题：</b>'+esc(g.pre)+'</p>'+
+       '<p><b>读完要能回答：</b>'+esc(g.post)+'</p>'+
+       '<p><b>财务要点：</b>'+esc(g.fin)+'</p>';
+  }else{
+    h+='<p class="sub">本章 '+chap.words.toLocaleString()+' 词。读前先想：这一章想解决什么问题？读完用英文复述时，试着回答它。</p>';
+  }
+  return h+"</div>";
+}
+function focusCardHtml(title,list,emptyText){
+  var h='<div class="card"><h2>'+esc(title)+'</h2>';
+  if(!list.length){
+    h+='<p class="sub">'+esc(emptyText)+"</p></div>";
+    return h;
+  }
+  var saved=vocabSet();
+  h+='<p class="sub">理财术语 + 本段高频词 + 你查过/收藏的词，单独归纳在这里。先看一遍再读，打卡前再复习一遍。</p>';
+  h+=list.map(function(f,i){
+    var inVocab=saved[f.lemma]||saved[f.word.toLowerCase()];
+    return '<div class="focus-item"><div class="row spread"><div><span class="en">'+esc(f.word)+'</span>'+
+      '<span class="kind">'+esc(f.kind)+(f.count>1?" ×"+f.count:"")+(f.fromDay!=null?" · 第"+(f.fromDay+1)+"天":"")+'</span> '+
+      '<span>'+esc(f.def)+'</span></div>'+
+      '<div class="row"><button class="small" data-speak="'+esc(f.word)+'">🔊</button>'+
+      (inVocab?'<span class="stat">已在生词本 ✓</span>':'<button class="small" data-addfocus="'+i+'">加入生词本</button>')+
+      "</div></div>"+
+      (f.ctx?'<div class="ctx">'+esc(f.ctx)+"</div>":"")+"</div>";
+  }).join("");
+  h+='<div class="row" style="margin-top:14px"><button class="primary" id="addAllFocus">一键全部加入生词本</button></div></div>';
+  ui._focus=list;
+  return h;
+}
+function termsHtml(){
+  var seg=curSeg();
+  if(seg&&seg.review){
+    var weekVocab=state.vocab.filter(function(v){return v.day!=null&&v.day<state.day&&v.day>=state.day-7;});
+    var h='<div class="card"><h2>复习日 · 先看这里</h2>'+
+      '<p class="sub">今天不读新内容：复习此前 6 个学习日的重点词和生词，再到「⑤ 复述打卡」用英文复述这一周（或本章）学到了什么。</p>'+
+      (weekVocab.length?'<p class="sub">本周新加入生词本 '+weekVocab.length+' 个：'+weekVocab.map(function(v){return esc(v.word);}).join("、")+"</p>":"")+
+      "</div>";
+    h+=focusCardHtml("本周重点词汇总",reviewFocus(state.day),"此前几天还没有归纳出重点词，去生词本复习也可以。");
+    return h;
+  }
+  var h=guideHtml();
+  h+=focusCardHtml("今日重点词",computeFocus(state.day),"本段没有归纳出重点词，直接进入跟听就行。");
+  var exprs=expressionsIn(state.day);
+  if(exprs.length){
+    h+='<div class="card"><h2>今日重点表达</h2><p class="sub">本段出现的重点表达，正文里已用琥珀底色标记，点任意一条看讲解：</p>'+
+      exprs.map(function(e){
+        return '<div class="term"><span class="expr" data-expr="'+e.idx+'">'+esc(e.phrase)+'</span>'+
+          '<span class="zh">'+esc(e.zh)+'</span>'+(e.count>1?'<span class="tag">×'+e.count+"</span>":"")+"</div>";
+      }).join("")+"</div>";
+  }
+  h+='<details class="card"><summary>全部 '+TERMS.length+' 个理财核心术语</summary>'+
+     TERMS.map(function(t){
+       return '<div class="term"><span class="en">'+esc(t[0])+'</span><span class="zh">'+esc(t[1])+'</span><div class="desc">'+esc(t[2])+'</div></div>';
+     }).join("")+"</details>";
+  return h;
+}
+function reviewNoticeHtml(step){
+  return '<div class="card"><h2>'+step+'</h2><p class="sub">今天是复习日，没有新段落。'+
+    '先到「① 复习汇总」过一遍本周重点词，再到「⑤ 复述打卡」用英文复述本周/本章内容并打卡。</p>'+
+    '<div class="row"><button class="primary" data-gotab="terms">去复习汇总</button>'+
+    '<button data-gotab="retell">去复述打卡</button></div></div>';
+}
 function listenHtml(){
+  if(curSeg()&&curSeg().review)return reviewNoticeHtml("② 跟听");
   var sents=currentSentences();
   var h='<div class="card"><h2>② 跟听</h2>'+
     '<div class="row" style="margin-bottom:12px"><button class="primary" id="playBtn">▶ 从头跟听</button>'+
@@ -1006,27 +1384,55 @@ function listenHtml(){
   h+="</div>";
   return h;
 }
+function exprPattern(phrase){
+  return phrase.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"[\\s\\-]+").replace(/'/g,"['’]");
+}
 function readHtml(){
+  if(curSeg()&&curSeg().review)return reviewNoticeHtml("③ 自读点查");
   var text=segText(state.day);
   var saved=vocabSet();
   var looked=state.lookups[state.day]||{};
-  var paras=text.split(/\n\s*\n/);
-  var body=paras.map(function(p){
+  var focusLemmas={};
+  if(state.showFocus)computeFocus(state.day).forEach(function(f){focusLemmas[f.lemma]=1;focusLemmas[f.word.toLowerCase()]=1;});
+  function wordsHtml(flat){
     var html="",last=0,m;
     var re=new RegExp(WORD_RE.source,"g");
-    var flat=p.replace(/\n/g," ");
     while((m=re.exec(flat))!==null){
       html+=esc(flat.slice(last,m.index));
-      var w=m[0],lw=w.toLowerCase();
-      var cls="w"+(saved[lw]||saved[lookupWord(w).lemma]?" saved":"")+(looked[lw]?" looked":"");
+      var w=m[0],lw=w.toLowerCase(),lemma=lookupWord(w).lemma;
+      var cls="w"+(saved[lw]||saved[lemma]?" saved":"")+(focusLemmas[lw]||focusLemmas[lemma]?" focusw":"")+(looked[lw]?" looked":"");
       html+='<span class="'+cls+'" data-word="'+esc(w)+'">'+esc(w)+"</span>";
       last=m.index+w.length;
     }
     html+=esc(flat.slice(last));
-    return "<p>"+html+"</p>";
-  }).join("");
+    return html;
+  }
+  function paraHtml(flat){
+    if(!state.showExpr)return wordsHtml(flat);
+    /* 先找重点表达（长短语优先、不重叠），其余部分逐词渲染 */
+    var spans=[];
+    EXPRESSIONS.forEach(function(e,i){
+      var re=new RegExp("\\b"+exprPattern(e[0])+"\\b","gi"),m;
+      while((m=re.exec(flat))!==null)spans.push({s:m.index,e:m.index+m[0].length,idx:i});
+    });
+    spans.sort(function(a,b){return a.s-b.s||(b.e-b.s)-(a.e-a.s);});
+    var html="",pos=0;
+    spans.forEach(function(sp){
+      if(sp.s<pos)return;
+      html+=wordsHtml(flat.slice(pos,sp.s));
+      html+='<span class="expr" data-expr="'+sp.idx+'">'+esc(flat.slice(sp.s,sp.e))+"</span>";
+      pos=sp.e;
+    });
+    html+=wordsHtml(flat.slice(pos));
+    return html;
+  }
+  var paras=text.split(/\n\s*\n/);
+  var body=paras.map(function(p){return "<p>"+paraHtml(p.replace(/\n/g," "))+"</p>";}).join("");
   var lookCount=Object.keys(looked).length;
   var h='<div class="card"><h2>③ 自读点查</h2>'+
+    '<div class="legend"><span><span class="expr">重点表达</span> 点开看讲解</span><span><span class="w focusw">今日重点词</span></span><span><span class="w saved">生词本</span></span>'+
+    '<span class="row"><button class="small'+(state.showExpr?" on":"")+'" id="toggleExpr">表达标记 '+(state.showExpr?"开":"关")+'</button>'+
+    '<button class="small'+(state.showFocus?" on":"")+'" id="toggleFocus">重点词标记 '+(state.showFocus?"开":"关")+'</button></span></div>'+
     '<p class="sub">自己读一遍，点不认识的词看释义。已查 '+lookCount+' 个词'+
     (lookCount>=10?'——已经查了 10 个以上，先凭上下文猜着读完，剩下的词读完再查，效果更好。':'（建议每段查词不超过 10 个，先猜后查）')+'</p>';
   if(lookCount>=10)h+='<div class="note">查词软上限提醒：本段已查 '+lookCount+' 个。生词太多说明这段偏难，可以把每天词数调到 800，或者先跟听两遍再读。</div>';
@@ -1034,6 +1440,7 @@ function readHtml(){
   return h;
 }
 function quizHtml(){
+  if(curSeg()&&curSeg().review)return reviewNoticeHtml("④ 理解自测");
   var quiz=buildQuiz();
   ui._quiz=quiz;
   var h='<div class="card"><h2>④ 理解自测</h2>';
@@ -1068,8 +1475,18 @@ function quizHtml(){
 function retellHtml(){
   var draft=state.retells[state.day]||"";
   var isLast=state.day>=segments.length-1;
-  var h='<div class="card"><h2>⑤ 英文复述 + 打卡</h2>'+
-    '<p class="sub">合上原文，用自己的英文写 3–5 句：这段讲了什么？写不出来就回跟听再听一遍。写完打卡，自动进入下一段。</p>'+
+  var seg=curSeg();
+  var h="";
+  if(seg&&seg.review){
+    h+=focusCardHtml("打卡前汇总 · 本周重点词",reviewFocus(state.day),"本周没有归纳出重点词。");
+  }else{
+    h+=focusCardHtml("打卡前汇总 · 今日重点词",computeFocus(state.day),"本段没有归纳出重点词。");
+  }
+  h+='<div class="card"><h2>⑤ 英文复述 + 打卡</h2>'+
+    '<p class="sub">'+(seg&&seg.review?
+      "复习日复述：用英文写 5–8 句，总结这一周（或本章）学到的核心观点，尽量用上上面的重点词。":
+      "合上原文，用自己的英文写 3–5 句：这段讲了什么？尽量用上今日重点词。写不出来就回跟听再听一遍。")+
+    '写完打卡，自动进入下一段。</p>'+
     '<textarea id="retellText" rows="6" placeholder="Today I read about...">'+esc(draft)+"</textarea>"+
     '<div class="row" style="margin-top:14px"><button class="primary" id="checkinBtn">'+
     (state.completed[state.day]?(isLast?"已完成全书 ✓":"已打卡，去下一段 →"):(isLast?"打卡，完成全书 ✓":"打卡，进入下一段 →"))+
@@ -1094,22 +1511,23 @@ function vocabHtml(){
   return h;
 }
 function importHtml(){
-  var h='<div class="topbar"><div><h1>读书学英语</h1><div class="sub">导入你自己的英文书，每天一段：术语预习 → 跟听 → 自读点查 → 理解自测 → 复述打卡</div></div></div>';
+  var h='<div class="topbar"><div><h1>读书学英语</h1><div class="sub">导入你自己的英文书（PDF / txt），自动切章生成学习路径：预习重点词 → 跟听 → 自读点查 → 理解自测 → 复述打卡，每 6 天一个复习日</div></div></div>';
   if(ui.err)h+='<div class="err">'+esc(ui.err)+"</div>";
   h+='<div class="card"><h2>导入一本书</h2>'+
-    '<div class="drop"><div class="big">选择 PDF 文件</div>'+
-    '<p class="sub">在平板上选你买的英文书 PDF，浏览器本地解析提取文字，文件不上传、不离开这台设备。</p>'+
-    '<button class="primary" id="pickPdf">📄 选择 PDF</button>'+
-    '<input type="file" id="pdfInput" accept="application/pdf,.pdf" class="hidden"></div>'+
-    '<div class="row" style="margin-top:16px"><button id="pickTxt">选择 .txt 文件</button>'+
-    '<input type="file" id="txtInput" accept="text/plain,.txt" class="hidden">'+
-    '<span class="sub">扫描图片版 PDF 没有文字层，解析不了，请换带文字层的版本。</span></div>'+
+    '<div class="drop"><div class="big">选择 PDF 或 txt 文件</div>'+
+    '<p class="sub">在平板上选你买的英文书文件，浏览器本地解析、自动切章规划路径，文件不上传、不离开这台设备。</p>'+
+    '<div class="row" style="justify-content:center"><button class="primary" id="pickTxt">📄 选择 .txt</button>'+
+    '<button class="primary" id="pickPdf">选择 PDF</button></div>'+
+    '<input type="file" id="pdfInput" accept="application/pdf,.pdf" class="hidden">'+
+    '<input type="file" id="txtInput" accept="text/plain,.txt" class="hidden"></div>'+
+    '<div class="row" style="margin-top:12px"><span class="sub">扫描图片版 PDF 没有文字层，解析不了，请换带文字层的版本或 txt。</span></div>'+
     '<label class="lab" for="pasteTitle">或者粘贴文本</label>'+
     '<input type="text" id="pasteTitle" placeholder="书名（可不填）">'+
     '<textarea id="pasteText" rows="7" placeholder="把英文文本粘贴到这里…" style="margin-top:10px"></textarea>'+
     '<div class="row" style="margin-top:12px"><button class="primary" id="pasteBtn">用粘贴的文本开始</button></div></div>';
   h+='<div class="card"><h2>怎么用</h2><p class="sub" style="font-size:16px;color:var(--ink)">'+
-    '导入后按每天 800 / 1000 / 1500 词自动切分。每天走五步：先看本段理财术语，跟听朗读，自己读并点词查义，做几道本机生成的理解题，最后用英文复述并打卡。'+
+    '导入后自动识别章节、生成三阶段学习路径地图，按每天 800 / 1000 / 1500 词切分（不跨章），每 6 个学习日插入 1 个复习日。'+
+    '每天走五步：先看本章导读和今日重点词，跟听朗读，自己读（重点表达和重点词有标记，点词查义），做几道本机生成的理解题，最后汇总重点词、用英文复述并打卡。'+
     '书的文本、生词本和进度只存在这台设备的浏览器里，刷新不会丢；换设备或清浏览器数据后需要重新导入。'+
     '这个页面不联网也能用，存到平板桌面当 App 打开即可。</p></div>';
   return h;
@@ -1127,7 +1545,8 @@ function render(){
   if(ui.err)h+='<div class="err">'+esc(ui.err)+"</div>";
   if(ui.msg)h+='<div class="ok">'+esc(ui.msg)+"</div>";
   h+=tabsHtml();
-  if(ui.tab==="terms")h+=termsHtml();
+  if(ui.tab==="path")h+=pathHtml()+guideHtml();
+  else if(ui.tab==="terms")h+=termsHtml();
   else if(ui.tab==="listen")h+=listenHtml();
   else if(ui.tab==="read")h+=readHtml();
   else if(ui.tab==="quiz")h+=quizHtml();
@@ -1161,6 +1580,54 @@ function bindMain(){
   document.querySelectorAll("[data-tab]").forEach(function(b){
     b.onclick=function(){ui.tab=b.getAttribute("data-tab");ui.msg="";render();};
   });
+  document.querySelectorAll("[data-goto]").forEach(function(b){
+    b.onclick=function(){gotoDay(parseInt(b.getAttribute("data-goto"),10));};
+  });
+  document.querySelectorAll("[data-gotab]").forEach(function(b){
+    b.onclick=function(){ui.tab=b.getAttribute("data-gotab");render();window.scrollTo(0,0);};
+  });
+  document.querySelectorAll("[data-expr]").forEach(function(n){
+    n.onclick=function(){openExpr(parseInt(n.getAttribute("data-expr"),10));};
+  });
+  document.querySelectorAll("[data-speak]").forEach(function(b){
+    b.onclick=function(){
+      if(!window.speechSynthesis)return;
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(b.getAttribute("data-speak"));
+      u.lang="en-US";u.rate=0.85;speechSynthesis.speak(u);
+    };
+  });
+  function addFocusToVocab(f){
+    if(state.vocab.some(function(v){return v.lemma===f.lemma;}))return false;
+    state.vocab.push({word:f.word,lemma:f.lemma,def:f.def,ctx:f.ctx||"",day:state.day});
+    return true;
+  }
+  document.querySelectorAll("[data-addfocus]").forEach(function(b){
+    b.onclick=function(){
+      var f=(ui._focus||[])[parseInt(b.getAttribute("data-addfocus"),10)];
+      if(f&&addFocusToVocab(f)){saveState(true);render();}
+    };
+  });
+  var addAll=el("addAllFocus");
+  if(addAll)addAll.onclick=function(){
+    var n=0;(ui._focus||[]).forEach(function(f){if(addFocusToVocab(f))n++;});
+    saveState(true);
+    ui.msg=n?("已把 "+n+" 个重点词加入生词本。"):"这些重点词都已在生词本里。";
+    render();
+  };
+  var tFront=el("toggleFront");
+  if(tFront)tFront.onclick=function(){
+    var seg=curSeg(),wordPos=seg?seg.wordStart:0;
+    state.skipFront=!state.skipFront;
+    buildSegments();
+    var nd=0;segments.forEach(function(s,i){if(!s.review&&s.wordStart<=wordPos)nd=i;});
+    state.day=nd;segCache.day=-1;ui.quizAnswers={};ui.quizChecked=false;
+    saveState(true);render();
+  };
+  var tExpr=el("toggleExpr");
+  if(tExpr)tExpr.onclick=function(){state.showExpr=!state.showExpr;saveState();render();};
+  var tFocus=el("toggleFocus");
+  if(tFocus)tFocus.onclick=function(){state.showFocus=!state.showFocus;saveState();render();};
   document.querySelectorAll("[data-wpd]").forEach(function(b){
     b.onclick=function(){
       var oldSeg=segments[state.day];
@@ -1270,6 +1737,22 @@ function confirmReplace(){
 }
 /* ---------- 点词浮层 ---------- */
 function closeSheet(){$sheet.innerHTML="";}
+function openExpr(idx){
+  var e=EXPRESSIONS[idx];if(!e)return;
+  var h='<div class="sheet"><div class="inner">'+
+    '<div class="row spread"><span class="word" style="font-size:26px">'+esc(e[0])+'</span>'+
+    '<div class="row"><button class="small" id="sheetSpeak">🔊 朗读</button>'+
+    '<button class="small ghost" id="sheetClose">关闭 ✕</button></div></div>'+
+    '<div class="def">'+esc(e[1])+'</div>'+
+    '<div class="ctx" style="font-family:var(--sans)">'+esc(e[2])+"</div></div></div>";
+  $sheet.innerHTML=h;
+  el("sheetClose").onclick=function(){closeSheet();};
+  el("sheetSpeak").onclick=function(){
+    if(!window.speechSynthesis)return;
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(e[0]);u.lang="en-US";u.rate=0.85;speechSynthesis.speak(u);
+  };
+}
 function openWord(raw){
   var info=lookupWord(raw);
   var lw=raw.toLowerCase();
